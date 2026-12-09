@@ -1,192 +1,337 @@
-<!-- Made by Songyuanhong or Banana --> 
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>HUIYE BIOTECH | 辉晔生物</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Songyuanhong-nnn · Projects &amp; Notes</title>
+<meta name="description" content="Personal pages: open-source projects, Android tooling, AI agent utilities. GitHub: Songyuanhong-nnn.">
+<link rel="icon" href="logo.png">
+<style>
+  :root{
+    --ink:#0A1211; --ink2:#0E1A19; --line:rgba(255,255,255,.09);
+    --teal:#2BC0AE; --teal-deep:#0E7C74; --gold:#FFC53D;
+    --txt:#E8F1EF; --muted:#8FA5A2;
+    --serif:"Times New Roman",Times,serif;
+    --sans:"Microsoft YaHei","微软雅黑",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--txt);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--teal);color:#04211F}
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(900px 500px at 12% -5%,rgba(43,192,174,.20),transparent 60%),
+               radial-gradient(700px 420px at 88% 8%,rgba(255,197,61,.10),transparent 65%),
+               radial-gradient(800px 600px at 50% 110%,rgba(14,124,116,.16),transparent 70%);}
+  .grid{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 78%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 78%);}
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Made by Songyuanhong or Banana --> 
-    <style>
-        :root { --accent: #00FF9D; }
-        
-        * { -webkit-backface-visibility: hidden; backface-visibility: hidden; -webkit-tap-highlight-color: transparent; }
-        body { background: #000; color: #fff; font-family: 'PingFang SC', sans-serif; overflow-x: hidden; }
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);
+      background:rgba(10,18,17,.72);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:30px;width:auto;border-radius:6px}
+  .brand b{font-family:var(--serif);font-size:19px;letter-spacing:.3px}
+  .brand span{font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+  .nav-links a:hover{color:var(--teal)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:transparent;border:0;color:var(--muted);font-size:11px;padding:5px 10px;cursor:pointer;font-family:var(--sans)}
+  .lang button.on{background:var(--teal);color:#04211F;font-weight:700}
+  .nav-cta{border:1px solid rgba(43,192,174,.5);padding:7px 14px;border-radius:999px;font-size:12px;color:var(--teal)}
+  .nav-cta:hover{background:rgba(43,192,174,.14)}
 
-        .text-accent { 
-            color: var(--accent) !important; 
-            text-shadow: 0 0 12px rgba(0, 255, 157, 0.5); 
-        }
+  header{padding:148px 0 78px;position:relative}
+  .eyebrow{font-family:var(--serif);letter-spacing:.3em;font-size:11px;color:var(--teal);text-transform:uppercase}
+  h1{font-family:var(--serif);font-size:clamp(42px,6.4vw,78px);line-height:1.04;letter-spacing:-1px;margin:16px 0 12px}
+  h1 em{font-style:normal;color:var(--teal)}
+  .sub{max-width:640px;color:var(--muted);font-size:16px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .badge{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:#B9CCC9;background:rgba(255,255,255,.03)}
+  .cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:12px;font-size:14px;font-weight:600;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+  .btn-main{background:linear-gradient(135deg,var(--teal),#1FA192);color:#04211F;box-shadow:0 12px 30px rgba(43,192,174,.22)}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(43,192,174,.3)}
+  .btn-ghost{border:1px solid var(--line);color:var(--txt)}
+  .btn-ghost:hover{border-color:rgba(43,192,174,.5);color:var(--teal)}
 
-        nav { background: rgba(0,0,0,0.95); border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .company-name { font-size: clamp(14px, 4vw, 20px); white-space: nowrap; }
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:54px}
+  .stat{background:rgba(14,26,25,.85);padding:18px 22px}
+  .stat b{font-family:var(--serif);font-size:28px;display:block;color:#fff}
+  .stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 
-        .hero-video { 
-            position: absolute; inset: 0; width: 100%; height: 100%; 
-            object-fit: cover; opacity: 0; 
-            z-index: -1; 
-            transition: opacity 1.5s ease-in-out;
-        }
-        .video-loaded { opacity: 0.6; }
+  section{padding:80px 0;position:relative}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:34px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(26px,3.8vw,40px);letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);font-size:13px;max-width:430px;text-align:right}
 
-        .hero-gradient { 
-            position: absolute; inset: 0; 
-            background: linear-gradient(to bottom, transparent 50%, #000 100%); 
-        }
+  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    transition:.3s;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:180px}
+  .card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 10% 0%,rgba(43,192,174,.16),transparent 70%);opacity:0;transition:.35s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(43,192,174,.42)}
+  .card:hover:before{opacity:1}
+  .card h3{font-size:16px;font-weight:700;margin:0 0 6px}
+  .card p{color:var(--muted);font-size:12.8px;margin:0 0 14px;flex:1}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#B9CCC9}
+  .go{color:var(--teal);font-weight:600}
+  .feature{border-color:rgba(255,197,61,.32);background:linear-gradient(160deg,rgba(255,197,61,.10),rgba(43,192,174,.06))}
+  .feature .go{color:var(--gold)}
+  .tag{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(255,197,61,.4);border-radius:999px;padding:2px 8px}
 
-        .responsive-py { padding-top: 5rem; padding-bottom: 5rem; }
-        @media (min-width: 768px) { .responsive-py { padding-top: 8rem; padding-bottom: 8rem; } }
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+  .about p{color:#B7C9C6;font-size:14.5px;margin-bottom:12px}
+  .about em{color:var(--teal);font-style:normal}
+  .panel{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(14,26,25,.7)}
+  .panel h4{font-family:var(--serif);font-size:15px;letter-spacing:.05em;margin-bottom:10px;color:#fff}
+  .kv{display:flex;gap:10px;font-size:12.8px;color:var(--muted);padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .kv:last-child{border:0}
+  .kv b{color:#D6E4E1;font-weight:600;min-width:78px}
 
-        
-        .section-reveal { opacity: 0; transform: translateY(30px); will-change: transform, opacity; }
+  .tl{border-left:2px solid rgba(43,192,174,.45);padding-left:18px;margin-top:8px}
+  .tl div{margin-bottom:16px}
+  .tl b{display:block;font-size:13.5px;color:#fff}
+  .tl span{font-size:12px;color:var(--muted)}
 
-        .prod-img-box { width: 100%; max-width: 480px; filter: drop-shadow(0 0 30px rgba(0, 255, 157, 0.25)); }
-        .ai-mockup { max-width: 260px; height: auto; margin: 0 auto; filter: drop-shadow(0 0 20px rgba(0, 255, 157, 0.3)); }
+  .subsites{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .subsite{border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;min-height:160px;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:20px;transition:.3s;background:#0C1817}
+  .subsite:hover{transform:translateY(-3px);border-color:rgba(43,192,174,.4)}
+  .subsite .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.3;transition:.4s}
+  .subsite:hover .bg{opacity:.45;transform:scale(1.03)}
+  .subsite .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,17,.1),rgba(10,18,17,.92))}
+  .subsite .txt{position:relative;z-index:2}
+  .subsite h4{font-family:var(--serif);font-size:18px;margin-bottom:4px}
+  .subsite span{font-size:11.5px;color:var(--muted)}
 
-        .feature-box { background: rgba(255,255,255,0.03); border-left: 3px solid var(--accent); padding: 1.25rem; }
-        
-        .timeline-item { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 1.2rem; position: relative; margin-bottom: 1.5rem; }
-        .timeline-item::before { content: ''; position: absolute; left: -5px; top: 0; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent); }
+  footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:12px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;gap:16px}
+  .foot-links a:hover{color:var(--teal)}
 
-        .btn-douyin {
-            background: var(--accent); color: #000; font-weight: 900;
-            padding: 0.8rem 2rem; text-transform: uppercase; letter-spacing: 1px;
-            transition: 0.3s; box-shadow: 0 0 20px rgba(0, 255, 157, 0.3);
-            border-radius: 4px;
-        }
-    </style>
+  .reveal{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.reveal{animation:none}}
+
+  @media(max-width:880px){
+    .about{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .nav-links{display:none}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head p{text-align:left}
+  }
+</style>
 </head>
 <body>
+<div class="glow"></div><div class="grid"></div>
 
-    <nav class="fixed w-full z-50 px-4 md:px-8 py-3 md:py-4 flex justify-between items-center">
-        <div class="flex items-center gap-2 md:gap-4">
-            <img src="logo.png" alt="Logo" class="h-8 md:h-9 w-auto">
-            <div class="flex flex-col border-l border-zinc-700 pl-2 md:pl-3">
-                <span class="company-name font-black tracking-tighter text-white">HUIYE BIOTECH</span>
-                <span class="text-[7px] md:text-[8px] tracking-[0.2em] text-zinc-500 uppercase">辉晔生物科技</span>
-            </div>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="logo">
+      <div><b>Songyuanhong-nnn</b><br><span>Projects &amp; Notes</span></div>
+    </a>
+    <div class="nav-links">
+      <a href="#projects" data-i18n="nav.projects">项目</a>
+      <a href="#sites" data-i18n="nav.sites">子站</a>
+      <a href="#about" data-i18n="nav.about">关于</a>
+      <div class="lang"><button class="on" data-lang="zh">中</button><button data-lang="en">EN</button></div>
+      <a class="nav-cta" href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="eyebrow reveal">GitHub Pages · 2026</div>
+    <h1 class="reveal" data-i18n="hero.title">把想法做成<br><em>能跑起来的东西</em></h1>
+    <p class="sub reveal" data-i18n="hero.sub">
+      GitHub 账号 Songyuanhong-nnn 的主页：开源项目、Android 跨设备工具、AI Agent 与生物信息脚本。
+      这里做索引，具体项目在各自仓库或子站展开。
+    </p>
+    <div class="badges reveal">
+      <span class="badge">Android · Kotlin</span>
+      <span class="badge">Python</span>
+      <span class="badge">AI Agents / MCP</span>
+      <span class="badge">Bioinformatics</span>
+    </div>
+    <div class="cta reveal">
+      <a class="btn btn-main" href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener" data-i18n="cta.gh">打开 GitHub 主页</a>
+      <a class="btn btn-ghost" href="#projects" data-i18n="cta.p">浏览项目</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>11</b><span data-i18n="s.repos">公开仓库</span></div>
+      <div class="stat"><b>2</b><span data-i18n="s.sites">子站</span></div>
+      <div class="stat"><b>4</b><span data-i18n="s.langs">主要语言</span></div>
+      <div class="stat"><b>∞</b><span data-i18n="s.cur">好奇心</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="sec.p">项目</h2>
+      <p data-i18n="sec.p.note">按 GitHub 主页整理，点击进入仓库或子站。</p>
+    </div>
+    <div class="projects">
+      <a class="card feature reveal" href="https://github.com/Songyuanhong-nnn/BatteryLink" target="_blank" rel="noopener">
+        <h3>BatteryLink <span class="tag">Featured</span></h3>
+        <p data-i18n="p.bl">跨设备电量、拓扑与远程控制。BLE 直读、局域网兜底、中继设备可见，支持规则自动化与应用内更新。</p>
+        <div class="foot"><span class="chip">Kotlin · Android</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/origin-mcp" target="_blank" rel="noopener">
+        <h3>origin-mcp</h3>
+        <p data-i18n="p.origin">本地 MCP 服务器，让 AI 助手驱动 Origin / OriginPro 绘图与数据分析。</p>
+        <div class="foot"><span class="chip">Python · MCP</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/interactive-skill-distiller" target="_blank" rel="noopener">
+        <h3>interactive-skill-distiller</h3>
+        <p data-i18n="p.skill">通过引导式访谈，把模糊想法蒸馏成可复用的 Agent Skill。</p>
+        <div class="foot"><span class="chip">Python · Agent</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/Bioinformatic-Analysis-Programs" target="_blank" rel="noopener">
+        <h3>Bioinformatic-Analysis-Programs</h3>
+        <p data-i18n="p.bio">生物信息流程自动化脚本集，把重复分析固化成可复跑程序。</p>
+        <div class="foot"><span class="chip">Python</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/jws2visual" target="_blank" rel="noopener">
+        <h3>jws2visual</h3>
+        <p data-i18n="p.jws">把 JWS 数据转成可读的可视化结果，减少手工整理。</p>
+        <div class="foot"><span class="chip">Python</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/Banana_RD-Skill" target="_blank" rel="noopener">
+        <h3>Banana_RD-Skill</h3>
+        <p data-i18n="p.banana">个人研发流程用的技能集合，把常用操作封装成一键调用。</p>
+        <div class="foot"><span class="chip">Python</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn/Stock-Prediction-Models" target="_blank" rel="noopener">
+        <h3>Stock-Prediction-Models</h3>
+        <p data-i18n="p.stock">整理机器学习与深度学习的股票预测模型，用于对比实验。</p>
+        <div class="foot"><span class="chip">ML / DL</span><span class="go">GitHub ↗</span></div>
+      </a>
+      <a class="card reveal" href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener">
+        <h3 data-i18n="p.more">更多仓库</h3>
+        <p data-i18n="p.more.d">成绩整理、便携传输、服务器页面等实验性项目，持续更新。</p>
+        <div class="foot"><span class="chip">GitHub</span><span class="go">@Songyuanhong-nnn ↗</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="sites">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="sec.s">子站</h2>
+      <p data-i18n="sec.s.note">主站做索引，独立站点承载具体内容。</p>
+    </div>
+    <div class="subsites">
+      <a class="subsite reveal" href="huiye/">
+        <div class="bg" style="background-image:url('p_ai_app.webp')"></div><div class="veil"></div>
+        <div class="txt"><h4 data-i18n="site.huiye">辉晔生物</h4><span data-i18n="site.huiye.d">RPA-CRISPR 掌上呼吸道健康方案 /huiye/</span></div>
+      </a>
+      <a class="subsite reveal" href="index2.html">
+        <div class="bg" style="background-image:url('screenshot1.jpg')"></div><div class="veil"></div>
+        <div class="txt"><h4 data-i18n="site.mc">Minecraft 作品集</h4><span data-i18n="site.mc.d">独立开发、地图与插件 /index2.html</span></div>
+      </a>
+      <a class="subsite reveal" href="https://github.com/Songyuanhong-nnn/BatteryLink/releases/latest" target="_blank" rel="noopener">
+        <div class="bg" style="background-image:url('background1.png')"></div><div class="veil"></div>
+        <div class="txt"><h4>BatteryLink</h4><span data-i18n="site.bl.d">APK 发布页 / Releases</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="sec.a">关于</h2>
+      <p data-i18n="sec.a.note">只写技术，不写个人信息。</p>
+    </div>
+    <div class="about">
+      <div class="reveal">
+        <p data-i18n="a.p1">高中生，自学编程。项目多半从“这事太麻烦”开始：成绩要手动录、图要手动画、设备电量要挨个看——于是写了这些脚本和应用。</p>
+        <p data-i18n="a.p2">技术上偏向 <em>生物信息</em> 与 <em>AI 工具链</em>：Python 串流程，MCP 让模型能操作本地软件，Kotlin 写能装进兜里的 Android 应用。偏好可复现、能交付的东西。</p>
+        <p data-i18n="a.p3">联系方式只保留 GitHub：<a href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener" style="color:var(--teal)">@Songyuanhong-nnn</a>。欢迎 Issue 讨论。</p>
+        <div class="tl">
+          <div><b>2026 · BatteryLink v2.2</b><span>跨设备电量与远程控制，BLE + 局域网双通道</span></div>
+          <div><b>2026 · origin-mcp</b><span>让 AI 助手驱动 Origin 绘图</span></div>
+          <div><b>2025 · 辉晔生物站点</b><span>RPA-CRISPR 掌上检测方案展示</span></div>
         </div>
-        <div class="flex gap-4 md:gap-8 text-[10px] font-bold uppercase text-zinc-400">
-            <a href="#tech" class="hover:text-accent transition">技术</a>
-            <a href="#honor" class="hover:text-accent transition">荣誉</a>
-        </div>
-    </nav>
-<!-- Made by Songyuanhong or Banana --> 
-    <section class="relative h-screen flex items-center justify-center overflow-hidden">
-        <video 
-            id="bgVideo"
-            autoplay muted loop playsinline 
-            preload="auto"
-            webkit-playsinline="true" 
-            x5-video-player-type="h5-page"
-            class="hero-video">
-            <source src="hero_video.mp4" type="video/mp4">
-        </video>
-        <div class="hero-gradient"></div>
-        <div class="relative z-10 text-center px-4">
-            <h1 class="text-4xl md:text-8xl font-black tracking-tighter mb-4 italic" id="h-title" style="opacity: 0;">HUIYE BIOTECH</h1>
-            <p class="text-base md:text-xl tracking-[0.5em] md:tracking-[1em] text-accent" id="h-sub" style="opacity: 0;">芯呼智诊 · 掌上云联</p>
-        </div>
-    </section>
+      </div>
+      <div class="panel reveal">
+        <h4 data-i18n="panel.s">技术栈</h4>
+        <div class="kv"><b>Languages</b><span>Python · Kotlin · HTML / CSS / JS</span></div>
+        <div class="kv"><b>Android</b><span>Jetpack Compose · BLE / GATT · 前台服务</span></div>
+        <div class="kv"><b>AI</b><span>MCP · Agent Skill · Prompt Workflow</span></div>
+        <div class="kv"><b>Bio</b><span>序列分析 · 自动化流程 · 数据清洗</span></div>
+        <div class="kv"><b>Tools</b><span>Git · Gradle · Linux · Origin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="tech" class="responsive-py px-6 md:px-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center section-reveal">
-        <div class="space-y-6 md:space-y-8">
-            <h2 class="text-3xl md:text-5xl font-bold italic uppercase leading-tight text-white">单步集成 <br><span class="text-accent">RPA-CRISPR</span></h2>
-            <div class="space-y-4">
-                <div class="feature-box">
-                    <h4 class="font-bold text-white text-sm md:text-base">闭管反应系统</h4>
-                    <p class="text-xs text-zinc-500 mt-1">杜绝气溶胶污染，让核酸检测在普通环境下安全运行。</p>
-                </div>
-                <div class="feature-box">
-                    <h4 class="font-bold text-white text-sm md:text-base">37°C 恒温扩增</h4>
-                    <p class="text-xs text-zinc-500 mt-1">无需热循环仪，随手开启高效检测体验。</p>
-                </div>
-            </div>
-        </div>
-        <div class="flex justify-center">
-            <img src="p_exterior.webp" class="prod-img-box" id="p-img">
-        </div>
-    </section>
+<footer>
+  <div class="wrap foot-in">
+    <div>© 2026 Banana · GitHub Pages · <span data-i18n="f.note">静态页面，无追踪脚本</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener">GitHub</a>
+      <a href="huiye/" data-i18n="f.huiye">辉晔生物</a>
+      <a href="index2.html" data-i18n="f.mc">Minecraft</a>
+      <a href="#top">↑</a>
+    </div>
+  </div>
+</footer>
 
-    <section id="ai" class="responsive-py bg-zinc-950 px-6 md:px-10 section-reveal">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20">
-            <div class="flex-1 space-y-6 md:space-y-8">
-                <h2 class="text-3xl md:text-5xl font-bold italic text-white">AI <span class="text-accent">云联判读</span></h2>
-                <p class="text-zinc-500 text-sm md:text-lg leading-relaxed">
-                    通过迁移学习模型，实现 100% 识别准确率。手机拍照即可判读，即时对接云端大数据。
-                </p>
-                <div class="flex gap-8 py-6 border-y border-zinc-900">
-                    <div>
-                        <div class="text-2xl md:text-3xl font-black italic text-accent">15 MIN</div>
-                        <div class="text-[9px] md:text-[10px] text-zinc-600 uppercase">检测效率</div>
-                    </div>
-                    <div>
-                        <div class="text-2xl md:text-3xl font-black italic text-white">fM 级</div>
-                        <div class="text-[9px] md:text-[10px] text-zinc-600 uppercase">灵敏度</div>
-                    </div>
-                </div>
-            </div>
-            <div class="flex-1">
-                <img src="p_ai_app.webp" class="ai-mockup" alt="AI Interface">
-            </div>
-        </div>
-    </section>
-
-    <section id="honor" class="responsive-py px-6 md:px-10 max-w-4xl mx-auto section-reveal">
-        <h3 class="text-center text-zinc-700 font-bold tracking-[0.4em] mb-12 uppercase text-xs italic">// Milestone & Honors</h3>
-        <div class="space-y-4">
-            <div class="timeline-item">
-                <h4 class="font-bold text-white text-xs md:text-sm">2024 - 国家级荣誉</h4>
-                <p class="text-[11px] md:text-xs text-zinc-500">荣获三项国家级大学生创新创业训练计划项目立项。</p>
-            </div>
-            <div class="timeline-item">
-                <h4 class="font-bold text-white text-xs md:text-sm">2023 - 核心研发启动</h4>
-                <p class="text-[11px] md:text-xs text-zinc-500">正式开始 RPA-CRISPR 单步集成体系的实验论证。</p>
-            </div>
-        </div>
-        <div class="mt-20 text-center">
-            <a href="https://v.douyin.com/SZRoF7LQbTo/" target="_blank" class="btn-douyin inline-block text-xs md:text-sm">
-                Follow Huiye on Douyin
-            </a>
-        </div>
-    </section>
-
-    <footer class="py-12 text-center border-t border-zinc-900">
-        <p class="text-zinc-800 text-[8px] md:text-[9px] tracking-[0.3em] uppercase font-black">HUIYE BIOTECH | 辉晔生物 - 智领健康</p>
-    </footer>
-
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
-
-        const video = document.getElementById('bgVideo');
-        
-        video.oncanplaythrough = function() {
-            video.classList.add('video-loaded');
-        };
-
-        document.addEventListener('touchstart', function() {
-            if (video) { video.play(); }
-        }, { once: true });
-
-        // banana-nnn@163.com  宋沅鸿制作
-        gsap.to("#h-title", { opacity: 1, y: 0, duration: 1.2 });
-        gsap.to("#h-sub", { opacity: 1, y: -10, delay: 0.4, duration: 0.8 });
-
-        gsap.utils.toArray(".section-reveal").forEach(el => {
-            gsap.to(el, {
-                scrollTrigger: {
-                    trigger: el,
-                    start: "top 90%",
-                    toggleActions: "play none none reverse"
-                },
-                opacity: 1, y: 0, duration: 0.8
-            });
-        });
-
-        gsap.to("#p-img", { y: -10, duration: 2, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    </script>
+<script>
+const D={
+ "nav.projects":["项目","Projects"],"nav.sites":["子站","Sub-sites"],"nav.about":["关于","About"],
+ "hero.title":["把想法做成<br><em>能跑起来的东西</em>","Turning ideas into<br><em>things that actually run</em>"],
+ "hero.sub":["GitHub 账号 Songyuanhong-nnn 的主页：开源项目、Android 跨设备工具、AI Agent 与生物信息脚本。这里做索引，具体项目在各自仓库或子站展开。",
+             "Home of the GitHub account Songyuanhong-nnn: open-source projects, Android cross-device tooling, AI agents and bioinformatics scripts. This page is the index; details live in each repo or sub-site."],
+ "cta.gh":["打开 GitHub 主页","Open GitHub profile"],"cta.p":["浏览项目","Browse projects"],
+ "s.repos":["公开仓库","Public repos"],"s.sites":["子站","Sub-sites"],"s.langs":["主要语言","Main languages"],"s.cur":["好奇心","Curiosity"],
+ "sec.p":["项目","Projects"],"sec.p.note":["按 GitHub 主页整理，点击进入仓库或子站。","Organised from the GitHub profile; click through to repos or sub-sites."],
+ "sec.s":["子站","Sub-sites"],"sec.s.note":["主站做索引，独立站点承载具体内容。","The index lives here; content lives in dedicated sites."],
+ "sec.a":["关于","About"],"sec.a.note":["只写技术，不写个人信息。","Technical notes only — no personal details."],
+ "p.bl":["跨设备电量、拓扑与远程控制。BLE 直读、局域网兜底、中继设备可见，支持规则自动化与应用内更新。",
+         "Cross-device battery, topology and remote control. BLE reads, LAN fallback, relay-aware, with rule automation and in-app updates."],
+ "p.origin":["本地 MCP 服务器，让 AI 助手驱动 Origin / OriginPro 绘图与数据分析。","A local MCP server that lets AI assistants drive Origin / OriginPro."],
+ "p.skill":["通过引导式访谈，把模糊想法蒸馏成可复用的 Agent Skill。","Distills a fuzzy idea into a reusable Agent Skill via guided interview."],
+ "p.bio":["生物信息流程自动化脚本集，把重复分析固化成可复跑程序。","Automation scripts for bioinformatics pipelines."],
+ "p.jws":["把 JWS 数据转成可读的可视化结果，减少手工整理。","Turns JWS data into readable visual output."],
+ "p.banana":["个人研发流程用的技能集合，把常用操作封装成一键调用。","A personal skill set wrapping routine operations."],
+ "p.stock":["整理机器学习与深度学习的股票预测模型，用于对比实验。","ML/DL stock-forecasting models for comparison."],
+ "p.more":["更多仓库","More repositories"],"p.more.d":["成绩整理、便携传输、服务器页面等实验性项目，持续更新。","Score tools, portable transfer and other experiments."],
+ "site.huiye":["辉晔生物","HUIYE BIOTECH"],"site.huiye.d":["RPA-CRISPR 掌上呼吸道健康方案 /huiye/","RPA-CRISPR handheld respiratory care /huiye/"],
+ "site.mc":["Minecraft 作品集","Minecraft portfolio"],"site.mc.d":["独立开发、地图与插件 /index2.html","Independent dev, maps and plugins /index2.html"],
+ "site.bl.d":["APK 发布页 / Releases","APK releases"],
+ "a.p1":["高中生，自学编程。项目多半从“这事太麻烦”开始：成绩要手动录、图要手动画、设备电量要挨个看——于是写了这些脚本和应用。",
+         "A high-school student learning programming on my own. Most projects start with \"this is too tedious\" — scores typed by hand, plots drawn by hand, batteries checked one by one."],
+ "a.p2":["技术上偏向 生物信息 与 AI 工具链：Python 串流程，MCP 让模型能操作本地软件，Kotlin 写能装进兜里的 Android 应用。偏好可复现、能交付的东西。",
+         "I lean towards bioinformatics and AI tooling: Python pipelines, MCP so models can drive local software, Kotlin for pocket-sized Android apps."],
+ "a.p3":["联系方式只保留 GitHub：@Songyuanhong-nnn。欢迎 Issue 讨论。","Contact is GitHub only: @Songyuanhong-nnn. Issues welcome."],
+ "panel.s":["技术栈","Stack"],
+ "f.note":["静态页面，无追踪脚本","Static pages, no trackers"],
+ "f.huiye":["辉晔生物","HUIYE"],"f.mc":["Minecraft","Minecraft"]
+};
+const nodes=[...document.querySelectorAll('[data-i18n]')];
+function apply(l){
+  document.documentElement.lang=l==='zh'?'zh-CN':'en';
+  nodes.forEach(n=>{const k=n.dataset.i18n,v=D[k];if(v)n.innerHTML=v[l==='zh'?0:1]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('root-lang',l)}catch(e){}
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>apply(b.dataset.lang));
+try{const s=localStorage.getItem('root-lang');if(s&&s!=='zh')apply(s)}catch(e){}
+</script>
 </body>
 </html>
