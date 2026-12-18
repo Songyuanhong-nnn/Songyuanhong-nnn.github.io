@@ -38,7 +38,9 @@ header .sub{margin:0;color:var(--muted);font-size:13px;max-width:76ch}
 .drop .big{font-size:15px}
 .drop .muted{color:var(--muted);font-size:12.5px;margin-top:4px}
 .link{color:var(--accent);text-decoration:underline}
-.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s4)}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin-top:var(--s4)}
+.field-wide{grid-column:1/-1}
+.field-wide select{max-width:360px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:12.5px;color:var(--muted)}
 .field input,.field select{
@@ -128,18 +130,6 @@ button.ghost{font-size:12.5px;padding:5px 10px}
 .inline-sel{height:36px;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:inherit;background:#fff;color:var(--text)}
 .opt-lines{display:flex;flex-direction:column;gap:var(--s1);margin-top:var(--s2)}
 
-/* 状态切换：Confused / 非 Confused */
-.state-bar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2) var(--s3);margin-top:var(--s4);padding:10px 12px;border:1px solid var(--line);border-radius:var(--r2);background:#fbfcfe}
-.state-bar .lb{font-size:13px;font-weight:600;color:var(--text)}
-.state-bar .hint-inline{font-size:12px;color:var(--muted)}
-.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:#eef1f6;gap:2px}
-.seg button{border:none;background:transparent;padding:7px 16px;border-radius:999px;font-size:13px;color:var(--muted);min-height:0;line-height:1.2;transition:.18s}
-.seg button:hover{color:var(--text);background:transparent}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 3px rgba(16,24,40,.14)}
-.seg button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;margin-right:6px;vertical-align:1px}
-.seg button[aria-pressed="true"] .dot{opacity:1}
-.state-pill{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid #d7e0fb;background:var(--accent-2);color:var(--accent);font-weight:600}
-.state-rule{flex:1 1 100%;margin:2px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
 .algo-box{margin:0;padding:14px 16px;border-left:3px solid var(--accent);background:linear-gradient(90deg,#f5f8ff,#fbfcff);border-radius:0 var(--r1) var(--r1) 0;font-size:12.5px;line-height:1.75;color:#3c4658}
 .algo-box code{font-family:Consolas,"Courier New",monospace;font-size:12.5px;color:#1c1f23}
 .task-list{display:flex;flex-direction:column;gap:10px}
@@ -177,7 +167,6 @@ button.ghost{font-size:12.5px;padding:5px 10px}
   header h1{font-size:20px}
   header .sub{font-size:12.5px}
   .card{padding:var(--s4);border-radius:var(--r2)}
-  .controls{grid-template-columns:1fr}
   .single-body{grid-template-columns:1fr}
   .shot-body{grid-template-columns:1fr}
   .group{margin-top:var(--s5);padding-top:var(--s4)}
@@ -187,9 +176,6 @@ button.ghost{font-size:12.5px;padding:5px 10px}
   .actions .primary{flex:1 1 100%}
   .actions button{flex:1 1 calc(50% - var(--s2))}
   .actions .inline-sel{flex:1 1 100%;height:38px}
-  .state-bar{padding:10px}
-  .seg{width:100%;justify-content:space-between}
-  .seg button{flex:1;text-align:center;padding:9px 10px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(46vw,1fr));gap:var(--s2)}
   .task-head img{width:46px;height:36px}
   .task-body{padding:var(--s2)}
@@ -229,15 +215,6 @@ button.ghost{font-size:12.5px;padding:5px 10px}
 
     <div class="controls">
       <div class="field">
-        <label for="maxSide">工作边长上限（默认原图不缩放）</label>
-        <select id="maxSide">
-          <option value="0" selected>原图（不缩放，保持原始像素）</option>
-          <option value="1024">1024</option>
-          <option value="768">768</option>
-          <option value="512">512</option>
-        </select>
-      </div>
-      <div class="field">
         <label for="layers">手动次数 N（1–100，可自行设置）</label>
         <input id="layers" type="number" min="1" max="100" value="1">
       </div>
@@ -250,21 +227,22 @@ button.ghost{font-size:12.5px;padding:5px 10px}
           <option value="100">100（上限）</option>
         </select>
       </div>
-    </div>
-
-    <div class="state-bar" role="group" aria-label="输入图片状态">
-      <span class="lb">图片状态</span>
-      <div class="seg" id="modeSeg" role="radiogroup" aria-label="Confused 或 非Confused">
-        <button type="button" data-mode="confused" aria-pressed="true"><span class="dot"></span>Confused</button>
-        <button type="button" data-mode="plain" aria-pressed="false"><span class="dot"></span>非Confused</button>
+      <div class="field field-wide">
+        <label for="maxSide">工作边长上限（默认原图不缩放）</label>
+        <select id="maxSide">
+          <option value="0" selected>原图（不缩放，保持原始像素）</option>
+          <option value="1024">1024</option>
+          <option value="768">768</option>
+          <option value="512">512</option>
+        </select>
       </div>
-      <span class="hint-inline" id="modeHint">手动次数 N 可自行设置 · 基础操作基于首载图，标为 Confused 则基于当前图继续，已 Confused 再点视为新情况重置</span>
     </div>
 
     <div class="actions">
       <button id="btnSmart" class="primary">一键解码</button>
       <button id="btnManualCrop">手动裁剪</button>
-      <button id="btnSingleN">解混淆 N 次</button>
+      <button id="btnDecN">解混淆 N 次</button>
+      <button id="btnEncN">混淆 N 次</button>
       <button id="btnAuto">生成链一览</button>
       <label class="chk inline-chk"><input type="checkbox" id="optCrop" checked> 自动识别并裁剪</label>
     </div>
@@ -689,16 +667,10 @@ function scanShot(data, W, H, kLimit){
 'use strict';
 const $ = (s) => document.querySelector(s);
 
-/* 置顶顺序随「图片状态」变化：
-   Confused（已混淆）→ 解 1/2/3 先、混 1/2/3 后；
-   非Confused（未混淆）→ 混 1/2/3 先、解 1/2/3 后。其余保持传入顺序（调用前已按分数排好） */
+/* 置顶：解 1/2/3 次 → 混 1/2/3 次，其余按分数排序 */
 function pinnedOrder(list){
-  const confused = state.mode !== 'plain';
-  const seq = confused
-    ? PINNED
-    : [['enc',1],['enc',2],['enc',3],['dec',1],['dec',2],['dec',3]];
   const head = [], used = new Set();
-  for (const [act, k] of seq){
+  for (const [act, k] of PINNED){
     const c = list.find(x => x.action === act && x.k === k && !used.has(x));
     if (c){ head.push(c); used.add(c); }
   }
@@ -711,7 +683,7 @@ const state = {
   order: null, L: 0,
   busy: false, autoCands: [],
   autoBest: null, autoTiedN: 0, picked: new Set(),
-  shot: null, rating: 0, chosenIdx: -1, mode: 'confused',
+  shot: null, rating: 0, chosenIdx: -1,
   src: null            /* 原始载入图像 {data,W,H}：裁剪替换后仍保留，供随时手动裁剪 */
 };
 
@@ -740,94 +712,10 @@ function setProgress(p, msg){
 function setBusyUI(on){
   $('#btnAuto').disabled = on;
   $('#btnSmart').disabled = on;
-  $('#btnSingleN').disabled = on;
+  $('#btnManualCrop').disabled = on;
+  $('#btnDecN').disabled = on;
+  $('#btnEncN').disabled = on;
   $('#btnBatchRun').disabled = on;
-}
-
-/* ---------- 图片状态切换：Confused / 非 Confused ----------
-   状态规则：
-   1) 所有基础操作（一键解码 / 单次执行 / 手动裁剪 / 生成链一览）默认基于「第一版 Confused 状态」，
-      即首次载入的原图（state.src）；
-   2) 若下一步标记为 Confused（非Confused → Confused），则以当前图（state.data）为基准继续操作；
-   3) 若已处于 Confused，再次点击 Confused / 非Confused 视为「新的情况」：基准重置回首次载入的原图。 */
-const MODE_TEXT = {
-  confused: { pill: 'Confused' },
-  plain:    { pill: '非Confused' }
-};
-function originData(){
-  return state.src ? { data: state.src.data, W: state.src.W, H: state.src.H } : null;
-}
-function resetWorkingToOrigin(){
-  const o = originData();
-  if (!o) return;
-  state.data = o.data.slice();
-  state.W = o.W; state.H = o.H; state.img = null;
-  state.order = gilbertOrder(o.W, o.H);
-  state.L = goldenStep(o.W * o.H);
-  state.autoCands = []; state.autoBest = null;
-  $('#autoSec').hidden = true; $('#autoGrid').innerHTML = ''; $('#single').hidden = true;
-  $('#fileInfo').textContent = '基准已重置为首次载入的原图 ' + o.W + '×' + o.H + ' · L=' + state.L;
-}
-function setMode(mode, silent){
-  const target = mode === 'plain' ? 'plain' : 'confused';
-  const prev = state.mode;
-  const isInit = !!silent;
-  if (!isInit){
-    if (prev === 'confused' && target === 'confused'){
-      /* 规则 3：已 Confused 再次点 Confused → 新的情况，基准重置回首图 */
-      resetWorkingToOrigin();
-      flowLog('状态规则', '已处于 Confused，再次点击视为新的情况 → 基准重置为首次载入的原图');
-      setProgress(0, '已重置：基准 = 首次载入的原图（新的情况）');
-    } else if (prev === 'plain' && target === 'confused'){
-      /* 规则 2：下一步标记为 Confused → 基于当前图继续操作 */
-      state.order = gilbertOrder(state.W, state.H);
-      state.L = goldenStep(state.W * state.H);
-      flowLog('状态规则', '下一步标记为 Confused → 基于当前图（' + state.W + '×' + state.H + '）继续操作');
-      setProgress(0, '下一步将基于当前图继续操作');
-    } else if (prev === 'confused' && target === 'plain'){
-      /* 规则 3：已 Confused 切到非Confused 也视为新的情况：基准重置回首图 */
-      resetWorkingToOrigin();
-      flowLog('状态规则', '已处于 Confused，切到非Confused 视为新的情况 → 基准重置为首次载入的原图');
-      setProgress(0, '已重置：基准 = 首次载入的原图（新的情况）');
-    } else if (prev === 'plain' && target === 'plain'){
-      flowLog('状态规则', '当前为非Confused，再次点击非Confused → 保持基于首次载入的原图');
-      setProgress(0, '当前为非Confused（基础操作仍基于首次载入的原图）');
-    }
-  }
-  state.mode = target;
-  const seg = $('#modeSeg');
-  if (seg) seg.querySelectorAll('button').forEach(b => {
-    b.setAttribute('aria-pressed', String(b.dataset.mode === state.mode));
-  });
-  const t = MODE_TEXT[state.mode];
-  updateSingleLabel();
-  const at = $('#autoTitle');
-  if (at) at.textContent = state.mode === 'plain'
-    ? '解码排行（混 1/2/3 · 解 1/2/3 置顶 · 非Confused）'
-    : '解码排行（解 1/2/3 · 混 1/2/3 置顶 · Confused）';
-  const note = $('#autoNote');
-  if (note && note.textContent){
-    note.textContent = note.textContent.replace(/^(Confused|非Confused) · /, '');
-    note.textContent = t.pill + ' · ' + note.textContent;
-  }
-}
-function updateSingleLabel(){
-  const b = $('#btnSingleN');
-  if (!b) return;
-  const n = clamp(parseInt(($('#layers') || {}).value, 10) || 1, 1, MAX_K);
-  const dir = state.mode === 'plain' ? '混淆' : '解混淆';
-  b.textContent = dir + ' ' + n + ' 次';
-}
-function initMode(){
-  const seg = $('#modeSeg');
-  if (!seg) return;
-  seg.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-mode]');
-    if (!b) return;
-    setMode(b.dataset.mode);
-  });
-  state.mode = 'confused';
-  updateSingleLabel();
 }
 
 /* 与原图逐像素比对（RGB 完全一致才算同像素） */
@@ -961,7 +849,6 @@ async function buildSource(img){
   state.W = W; state.H = H; state.origW = ow; state.origH = oh;
   state.autoCands = []; state.autoBest = null; state.autoTiedN = 0;
   state.picked = new Set(); state.shot = null; state.rating = 0;
-  setMode('confused', true);   /* 新载入的图一律回到第一版 Confused 状态 */
 
   setProgress(0.15, '生成 Gilbert 曲线序（' + W + '×' + H + '）…');
   await tick();
@@ -2149,7 +2036,6 @@ async function runSmart(){
   if (state.busy) return;
   if (!state.data){ setProgress(0, '请先载入图片'); return; }
   const doCrop = !!($('#optCrop') && $('#optCrop').checked);
-  flowLog('状态', '当前图片状态：' + MODE_TEXT[state.mode].pill);
   if (doCrop){
     await runShotDecode();
   } else {
@@ -2190,7 +2076,6 @@ window.addEventListener('paste', (e) => {
     }
   }
 });
-initMode();
 $('#maxSide').addEventListener('change', () => {
   if (state.img && !state.busy) buildSource(state.img);
 });
@@ -2202,8 +2087,8 @@ updateRangeLabels();
 $('#btnAuto').addEventListener('click', runAuto);
 $('#btnSmart').addEventListener('click', runSmart);
 $('#btnManualCrop').addEventListener('click', () => openManualCrop());
-$('#btnSingleN').addEventListener('click', () => runSingle(state.mode === 'plain' ? 'enc' : 'dec'));
-$('#layers').addEventListener('input', updateSingleLabel);
+$('#btnDecN').addEventListener('click', () => runSingle('dec'));
+$('#btnEncN').addEventListener('click', () => runSingle('enc'));
 $('#btnPickSave').addEventListener('click', savePickedToHistory);
 $('#btnClearHist').addEventListener('click', () => { historyStore.length = 0; renderHistory(); setProgress(0, '网页历史已清空'); });
 document.querySelectorAll('#starRow button').forEach(b => b.addEventListener('click', () => { state.rating = Number(b.dataset.v); drawStars(); }));
