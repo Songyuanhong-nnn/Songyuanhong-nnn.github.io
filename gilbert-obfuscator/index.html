@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gilbert Obfuscator — 图像混淆 / 解混淆 · Gilbert 曲线 · 纯本地</title>
+<meta name="description" content="单文件图像混淆 / 解混淆工具：Gilbert 空间填充曲线逐像素置换，1–100 次任意叠加，自动解码与截图解码，纯本地零网络请求。">
+<meta property="og:title" content="Gilbert Obfuscator — 图像混淆 / 解混淆">
+<meta property="og:description" content="Gilbert 曲线像素置换 · 单文件 HTML · 1–100 次叠加 · 自动解码 · 截图解码 · 纯本地">
+<meta property="og:image" content="https://www.huiye-biotech.com/gilbert-obfuscator/assets/cover.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E7C74'/%3E%3Cpath d='M16 22h32M16 42h32M32 22v20' stroke='%23FFC53D' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#04121a; --bg2:#071c24; --ink:#eaf7f5; --muted:#8fb7b2; --dim:#5f8b87;
+  --teal:#2BC0AE; --teal2:#0E7C74; --gold:#FFC53D; --line:rgba(255,255,255,.09);
+  --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.02);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);line-height:1.7;font-size:16px;
+  background:
+    radial-gradient(1100px 620px at 88% -8%,rgba(43,192,174,.22),transparent 62%),
+    radial-gradient(900px 520px at -12% 28%,rgba(255,197,61,.10),transparent 60%),
+    radial-gradient(900px 700px at 50% 120%,rgba(14,124,116,.25),transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(159,243,234,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(159,243,234,.055) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(closest-side at 50% 30%,#000 30%,transparent 100%);
+  mask-image:radial-gradient(closest-side at 50% 30%,#000 30%,transparent 100%);
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+section{padding:86px 0;position:relative;z-index:1}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(4,18,26,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;font-size:16px;white-space:nowrap}
+.brand svg{flex:none}
+.brand span{color:var(--teal)}
+.nav-links{display:flex;gap:22px;margin-left:16px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.lang{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;padding:4px 10px;border-radius:999px;cursor:pointer}
+.lang button.on{background:var(--teal);color:#04231f;font-weight:700}
+.nav-gh{color:var(--muted);font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.nav-gh:hover{color:var(--ink);border-color:rgba(255,255,255,.22)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;font-family:inherit}
+.btn-gold{background:linear-gradient(180deg,#FFD86B,#FFC53D);color:#1b1400;box-shadow:0 10px 32px rgba(255,197,61,.22)}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 14px 38px rgba(255,197,61,.32)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.btn-sm{padding:8px 16px;font-size:13.5px}
+
+/* hero */
+.hero{padding:76px 0 46px}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;color:var(--teal);text-transform:uppercase;margin:0 0 16px}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-.5px;margin:0 0 20px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,#FFD86B,#FFC53D 60%,#2BC0AE);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:17px;max-width:540px;margin:0 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .meta{margin-top:18px;color:var(--dim);font-size:13px;font-family:var(--mono);letter-spacing:.02em}
+.stage{position:relative}
+.stage-card{
+  position:relative;border:1px solid var(--line);border-radius:22px;padding:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.stage-card canvas{display:block;width:100%;height:auto;border-radius:14px;cursor:pointer;background:#071a20}
+.stage-tag{position:absolute;top:22px;left:24px;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:#bff3ec;background:rgba(4,18,26,.6);border:1px solid rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;pointer-events:none}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.stage-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:0 4px}
+.state-pill{font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.state-pill b{color:var(--ink);font-weight:700}
+.hint{color:var(--dim);font-size:12.5px}
+
+/* stats */
+.stats{padding:8px 0 6px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--card)}
+.stat b{display:block;font-family:var(--serif);font-size:34px;line-height:1.1;color:var(--gold)}
+.stat:nth-child(2n) b{color:var(--teal)}
+.stat span{color:var(--muted);font-size:13.5px}
+
+/* section head */
+.shead{max-width:660px;margin-bottom:38px}
+.shead h2{font-size:clamp(26px,3.2vw,38px);line-height:1.2;margin:0 0 12px;letter-spacing:-.3px}
+.shead p{color:var(--muted);margin:0;font-size:16px}
+
+/* features */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;background:linear-gradient(180deg,var(--card),var(--card2));transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(43,192,174,.45);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(43,192,174,.14);border:1px solid rgba(43,192,174,.3);margin-bottom:16px}
+.ico svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:nth-child(3n+2) .ico{background:rgba(255,197,61,.12);border-color:rgba(255,197,61,.32)}
+.card:nth-child(3n+2) .ico svg{stroke:var(--gold)}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* algorithm */
+.algo-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:42px;align-items:center}
+.steps{margin:24px 0 20px;padding:0;list-style:none;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .num{flex:none;width:28px;height:28px;border-radius:9px;background:rgba(255,197,61,.14);border:1px solid rgba(255,197,61,.35);color:var(--gold);font-family:var(--mono);font-size:13px;display:grid;place-items:center;font-weight:700;margin-top:2px}
+.steps b{display:block;font-size:15.5px}
+.steps span{color:var(--muted);font-size:14.3px}
+pre.code{
+  margin:0;padding:18px 20px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(0,0,0,.36);font-family:var(--mono);font-size:12.8px;line-height:1.85;overflow:auto;color:#cfe9e4
+}
+pre.code .c{color:#6ea39c}
+pre.code .k{color:var(--gold)}
+pre.code .t{color:var(--teal)}
+.curve-card{border:1px solid var(--line);border-radius:22px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:0 26px 70px rgba(0,0,0,.4)}
+.curve-card canvas{display:block;width:100%;height:auto;border-radius:14px;background:#05161c}
+.curve-cap{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 2px;color:var(--muted);font-size:12.8px}
+.curve-cap b{color:var(--ink);font-family:var(--mono);font-weight:600}
+
+/* screenshot decode */
+.shot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.shot-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,var(--card),var(--card2))}
+.shot-card .no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.18em}
+.shot-card h3{margin:8px 0 8px;font-size:17px}
+.shot-card p{margin:0;color:var(--muted);font-size:14.3px}
+.shot-mock{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:16px;background:rgba(255,255,255,.02)}
+.mock{aspect-ratio:16/10;border-radius:12px;position:relative;overflow:hidden;border:1px solid var(--line);background:#0a222a}
+.mock span{position:absolute;left:10px;bottom:8px;font-size:11.5px;font-family:var(--mono);color:#a7d8d2;background:rgba(4,18,26,.65);padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1)}
+.mock.m1{background:
+  linear-gradient(90deg,transparent 22%,rgba(255,197,61,.9) 22%,rgba(255,197,61,.9) 22.7%,transparent 22.7%,transparent 77.3%,rgba(255,197,61,.9) 77.3%,rgba(255,197,61,.9) 78%,transparent 78%),
+  linear-gradient(0deg,transparent 18%,rgba(255,197,61,.9) 18%,rgba(255,197,61,.9) 18.8%,transparent 18.8%,transparent 81.2%,rgba(255,197,61,.9) 81.2%,rgba(255,197,61,.9) 82%,transparent 82%),
+  repeating-linear-gradient(45deg,#123b43 0 12px,#2b6f75 12px 24px,#7a4a2a 24px 36px,#c9a15b 36px 48px)}
+.mock.m2{background:repeating-linear-gradient(45deg,#123b43 0 12px,#2b6f75 12px 24px,#7a4a2a 24px 36px,#c9a15b 36px 48px)}
+.mock.m3{background:radial-gradient(120px 120px at 50% 42%,#FFD86B,transparent 70%),linear-gradient(160deg,#0f5b5a,#081f29 70%)}
+
+/* embed */
+.embed-wrap{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#04121a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.embed-wrap iframe{display:block;width:100%;height:1240px;border:0;background:#f4f5f7}
+.run-note{margin:14px 0 0;color:var(--dim);font-size:12.8px}
+.run-note a{color:var(--teal);text-decoration:underline}
+@media (max-width:720px){.embed-wrap iframe{height:1560px}}
+
+/* compat */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 8px}
+.tbl th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:600;text-align:left;padding:0 16px 4px}
+.tbl td{padding:14px 16px;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px}
+.tbl td:first-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+.tbl td:last-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.badge.ok{background:rgba(43,192,174,.14);color:#7fe3d3;border:1px solid rgba(43,192,174,.35)}
+.badge.no{background:rgba(255,107,107,.12);color:#ff9b9b;border:1px solid rgba(255,107,107,.3)}
+.badge.warn{background:rgba(255,197,61,.12);color:#ffd77a;border:1px solid rgba(255,197,61,.32)}
+
+/* cta */
+.cta-band{
+  border-radius:24px;padding:44px 40px;text-align:center;
+  border:1px solid rgba(255,255,255,.14);
+  background:
+    radial-gradient(500px 200px at 50% 0%,rgba(43,192,174,.28),transparent 70%),
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+}
+.cta-band h2{margin:0 0 10px;font-size:clamp(24px,3vw,34px)}
+.cta-band p{margin:0 auto 24px;color:var(--muted);max-width:600px}
+.cta-band .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta-note{margin-top:16px;color:var(--dim);font-size:12.8px;font-family:var(--mono)}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 18px;margin-bottom:10px}
+details summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:700;font-size:15.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--teal);font-family:var(--mono);font-size:18px;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 60px;position:relative;z-index:1}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+footer h4{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+footer ul a:hover{color:var(--ink)}
+footer .brand{margin-bottom:10px}
+footer .small{color:var(--dim);font-size:12.8px;line-height:1.8}
+.foot-bottom{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--dim);font-size:12.8px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:960px){
+  .hero-grid,.algo-grid{grid-template-columns:1fr;gap:34px}
+  .cards,.shot-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+@media (max-width:620px){
+  .cards,.shot-grid,.shot-mock{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  .cta-band{padding:30px 20px}
+  .nav-gh{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7C74"/><path d="M16 22h32M16 42h32M32 22v20" stroke="#FFC53D" stroke-width="6" stroke-linecap="round"/></svg>
+      Gilbert <span>Obfuscator</span>
+    </a>
+    <div class="nav-links">
+      <a href="#run" data-i18n="nav.run">在线运行</a>
+      <a href="#features" data-i18n="nav.feat">功能</a>
+      <a href="#algo" data-i18n="nav.algo">算法</a>
+      <a href="#shot" data-i18n="nav.shot">截图解码</a>
+      <a href="#compat" data-i18n="nav.compat">兼容性</a>
+      <a href="#faq" data-i18n="nav.faq">常见问题</a>
+      <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator#readme" target="_blank" rel="noopener" data-i18n="nav.docs">文档</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-gh" href="../" data-i18n="nav.back">← 主站</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="zh" class="on">中</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a class="nav-gh" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn btn-gold btn-sm" href="./app.html" data-i18n="nav.try">打开工具</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">GILBERT CURVE · SPACE-FILLING PERMUTATION</p>
+      <h1><span data-i18n="hero.h1a">把图片打乱到认不出，</span><br><em data-i18n="hero.h1b">本地一键还原</em></h1>
+      <p class="lead" data-i18n="hero.p">单文件图像混淆 / 解混淆工具。Gilbert 空间填充曲线逐像素置换，1–100 次任意叠加；混淆与解混淆严格互逆。自动解码和截图解码会替你找到最清晰的那一张。</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="./app.html"><span data-i18n="hero.cta1">立即使用</span> →</a>
+        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases/latest" target="_blank" rel="noopener" data-i18n="hero.cta3">下载单文件</a>
+      </div>
+      <p class="meta">v1.2.0 · MIT · single HTML · 0 requests</p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-card">
+        <canvas id="demo" width="360" height="360" aria-label="live demo"></canvas>
+        <div class="stage-tag"><i class="dot"></i><span data-i18n="hero.live">实时演示</span></div>
+        <div class="stage-foot">
+          <div class="state-pill"><span data-i18n="hero.state">当前</span>：<b id="demoState">原图</b></div>
+          <div class="hint" data-i18n="hero.hint">点击图像切换 混淆 ⇄ 还原</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat reveal"><b>100</b><span data-i18n="stat.1l">次任意叠加（上限 · 默认 20）</span></div>
+    <div class="stat reveal"><b>41</b><span data-i18n="stat.2l">自动解码候选（默认 · 上限 201）</span></div>
+    <div class="stat reveal"><b>0</b><span data-i18n="stat.3l">网络请求</span></div>
+    <div class="stat reveal"><b>1</b><span data-i18n="stat.4l">个 HTML 文件</span></div>
+  </div>
+</section>
+
+<!-- EMBED / RUN -->
+<section id="run">
+  <div class="wrap">
+    <div class="shead reveal">
+      <p class="eyebrow" data-i18n="run.eyebrow">RUN IN PAGE</p>
+      <h2 data-i18n="run.h2">就在本页直接运行（嵌入版）</h2>
+      <p data-i18n="run.p">无需下载、无需跳转：下方嵌入的就是完整工具。选图后即可执行混淆、自动解码与截图解码，全部在本机浏览器内完成。</p>
+    </div>
+    <div class="embed-wrap reveal">
+      <iframe id="appEmbed" src="./app.html" title="Gilbert Obfuscator — 在线运行" loading="lazy"></iframe>
+    </div>
+    <p class="run-note" data-i18n="run.hint">嵌入区域是独立页面的 iframe；也可 <a href="./app.html" target="_blank" rel="noopener">在新窗口打开完整工具 ↗</a>。</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="shead reveal">
+      <p class="eyebrow" data-i18n="feat.eyebrow">FEATURES</p>
+      <h2 data-i18n="feat.h2">一个文件，把混淆与还原做到尽头</h2>
+      <p data-i18n="feat.p">从手动单次到 100 次全览，从自动找最清晰到截图自动裁剪 —— 全部在浏览器里完成。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="11" cy="17" r="1.4"/></svg></div>
+        <h3 data-i18n="feat.1t">自动模式</h3>
+        <p data-i18n="feat.1d">一键生成 1→R 次混淆链与 1→R 次解混淆链（R = 自动范围，默认 20 → 40 张；最大 100 → 200 张），第 R 次逆解精确还原。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></div>
+        <h3 data-i18n="feat.2t">自动解码</h3>
+        <p data-i18n="feat.2d">不知道混淆了几次？对 1 + 2R 个候选（默认 20 → 41 个；最大 100 → 201 个）逐一评估清晰度（MAD），排序给出最清晰结果。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 5v14M16 5v14M4 9h16M4 15h16"/></svg></div>
+        <h3 data-i18n="feat.3t">截图解码</h3>
+        <p data-i18n="feat.3d">自动识别截图中的混淆块（黑边 / 文字 / 按钮干扰），按原始像素裁剪（不缩放）后再解码。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <h3 data-i18n="feat.4t">单次模式</h3>
+        <p data-i18n="feat.4d">想手动控制？设定 N（1–100），仅混淆 N 次或仅解混淆 N 次，结果直接可下载。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3 data-i18n="feat.5t">纯本地 · 零网络</h3>
+        <p data-i18n="feat.5d">单文件、无 CDN、无统计；CSP connect-src 'none'，浏览器层面禁止任何网络请求。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></div>
+        <h3 data-i18n="feat.6t">无损 PNG 输出</h3>
+        <p data-i18n="feat.6d">单张、最优结果、裁剪块、4 列拼版一览图，全部无损 PNG，不再二次压缩。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALGORITHM -->
+<section id="algo">
+  <div class="wrap algo-grid">
+    <div>
+      <p class="eyebrow" data-i18n="algo.eyebrow">ALGORITHM</p>
+      <h2 data-i18n="algo.h2">Gilbert 曲线 + 黄金分割步长</h2>
+      <p class="lead" data-i18n="algo.p">与 xiaofanqiehunxiao.com 同一算法：把二维像素按 Gilbert 空间填充曲线的顺序拉成一维，整体移位 L 再铺回。逐像素可逆、无参数、可任意叠加。</p>
+      <ol class="steps">
+        <li><span class="num">1</span><div><b data-i18n="algo.s1t">曲线序</b><span data-i18n="algo.s1d">Gilbert 曲线依次走过每个像素一次，得到长度为 N = W×H 的访问序 u。</span></div></li>
+        <li><span class="num">2</span><div><b data-i18n="algo.s2t">黄金步长</b><span data-i18n="algo.s2d">L = round((√5 − 1) / 2 × N) ≈ 0.618 × N，由图像尺寸唯一确定。</span></div></li>
+        <li><span class="num">3</span><div><b data-i18n="algo.s3t">移位与还原</b><span data-i18n="algo.s3d">混淆把曲线序列右移 L，解混淆左移 L；两次操作严格抵消。</span></div></li>
+      </ol>
+<pre class="code"><span class="c">// Gilbert space-filling curve permutation</span>
+u = gilbertOrder(W, H)                    <span class="c">// N = W × H</span>
+L = <span class="k">round</span>((<span class="t">√5</span> − <span class="t">1</span>) / <span class="t">2</span> × N)               <span class="c">// ≈ 0.618·N</span>
+
+<span class="k">enc</span>: dst[ u[(s + L) % N] ] ← src[ u[s] ]        <span class="c">// obfuscate</span>
+<span class="k">dec</span>: dst[ u[s] ] ← src[ u[(s + L) % N] ]        <span class="c">// reverse</span></pre>
+    </div>
+    <div class="curve-card reveal">
+      <canvas id="curve" width="460" height="460" aria-label="Gilbert curve"></canvas>
+      <div class="curve-cap"><span data-i18n="algo.cap">Gilbert 曲线（22×22）</span><b><span id="curvePts">0</span> / 484</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOT DECODE -->
+<section id="shot">
+  <div class="wrap">
+    <div class="shead reveal">
+      <p class="eyebrow" data-i18n="shot.eyebrow">SCREENSHOT DECODE</p>
+      <h2 data-i18n="shot.h2">截图带黑边、文字、按钮？自动抠出来再解</h2>
+      <p data-i18n="shot.p">把截图丢进去即可：自动估计背景、分割出混淆块、按原始像素裁剪（不缩放），再尝试 1–100 次解混淆取最清晰者。</p>
+    </div>
+    <div class="shot-grid">
+      <div class="shot-card reveal">
+        <div class="no">STEP 01</div>
+        <h3 data-i18n="shot.1t">识别</h3>
+        <p data-i18n="shot.1d">四边采样取背景色 → 前景掩码 → 行/列投影分段 → 候选矩形（面积前 6 + 整图兜底）。</p>
+      </div>
+      <div class="shot-card reveal">
+        <div class="no">STEP 02</div>
+        <h3 data-i18n="shot.2t">裁剪（不缩放）</h3>
+        <p data-i18n="shot.2d">候选块按原始像素抠出，保持 1:1；随后对每个候选尝试 1–100 次解混淆。</p>
+      </div>
+      <div class="shot-card reveal">
+        <div class="no">STEP 03</div>
+        <h3 data-i18n="shot.3t">解码</h3>
+        <p data-i18n="shot.3d">取 MAD 最低者；未达阈值则对四边做 ±1/±2 像素微调重试，并给出结果与原因。</p>
+      </div>
+    </div>
+    <div class="shot-mock reveal">
+      <div class="mock m1"><span data-i18n="shot.m1">截图 + 检测框</span></div>
+      <div class="mock m2"><span data-i18n="shot.m2">裁剪区域（原像素）</span></div>
+      <div class="mock m3"><span data-i18n="shot.m3">解码结果</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPAT -->
+<section id="compat">
+  <div class="wrap">
+    <div class="shead reveal">
+      <p class="eyebrow" data-i18n="compat.eyebrow">COMPATIBILITY</p>
+      <h2 data-i18n="compat.h2">什么能解，什么不能</h2>
+      <p data-i18n="compat.p">可逆性只取决于像素是否被原样保留。理解这条边界，就不会再遇到“解不开”的困惑。</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th data-i18n="compat.th1">场景</th><th data-i18n="compat.th2">结论</th></tr></thead>
+      <tbody>
+        <tr class="reveal"><td data-i18n="compat.r1a">原尺寸混淆图（PNG 无损 / 未经平台压缩）</td><td><span class="badge ok">✅ 100% 还原</span></td></tr>
+        <tr class="reveal"><td data-i18n="compat.r2a">小番茄同尺寸输出（JPEG 0.95，可能有轻微色差）</td><td><span class="badge ok">✅ 可互解</span></td></tr>
+        <tr class="reveal"><td data-i18n="compat.r3a">经微信 / 平台压缩，或被缩放（含手机缩小显示后截屏）</td><td><span class="badge no">❌ 不可逆</span></td></tr>
+        <tr class="reveal"><td data-i18n="compat.r4a">截图带黑边 / 文字 / 按钮，且图块保持 1:1 像素</td><td><span class="badge ok">✅ 自动裁剪 + 解码</span></td></tr>
+        <tr class="reveal"><td data-i18n="compat.r5a">文字紧贴图片无空隙、复杂壁纸背景</td><td><span class="badge warn">⚠️ 可能定位失败</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2 data-i18n="cta.h2">现在就可以用</h2>
+      <p data-i18n="cta.p">打开在线版，或下载单文件 HTML 离线使用 —— 无需安装、无需账号、无需联网。</p>
+      <div class="row">
+        <a class="btn btn-gold" href="./app.html" data-i18n="cta.b1">在线打开</a>
+        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases/latest" target="_blank" rel="noopener" data-i18n="cta.b2">下载 v1.2.0</a>
+        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator" target="_blank" rel="noopener" data-i18n="cta.b3">GitHub 仓库</a>
+      </div>
+      <p class="cta-note">MIT License · Made by Banana</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="shead reveal">
+      <p class="eyebrow" data-i18n="faq.eyebrow">FAQ</p>
+      <h2 data-i18n="faq.h2">常见问题</h2>
+    </div>
+    <details class="reveal">
+      <summary data-i18n="faq.q1">和小番茄混淆（xiaofanqiehunxiao.com）互通吗？</summary>
+      <p data-i18n="faq.a1">同算法：Gilbert 曲线序 + 黄金分割步长移位，已与该站脚本逐字节比对一致（曲线序 11 组尺寸、加解密 4 组尺寸）。同尺寸、未经二次压缩的图片可互解；该站输出 JPEG 0.95 有损，解出可能有轻微色差。</p>
+    </details>
+    <details class="reveal">
+      <summary data-i18n="faq.q2">为什么有的图解不出来？</summary>
+      <p data-i18n="faq.a2">几乎都是因为图片被缩放过：平台缩图、微信压缩、或者手机把图片缩小显示后再截屏。像素的插值会破坏映射，数学上不可恢复。</p>
+    </details>
+    <details class="reveal">
+      <summary data-i18n="faq.q3">截图解码是怎么找到图片的？</summary>
+      <p data-i18n="faq.a3">取四边采样像素的中位数为背景色，与背景差超过阈值记为前景；按行、列做投影分段得到候选矩形，再逐个用「1–100 次解混淆后的 MAD 是否骤降」来验证谁才是真混淆块。</p>
+    </details>
+    <details class="reveal">
+      <summary data-i18n="faq.q4">会上传图片吗？隐私怎么保证？</summary>
+      <p data-i18n="faq.a4">不会。全部计算在浏览器本地完成；单文件、无 CDN、无外部字体；页面 CSP 设置 default-src 'none'、connect-src 'none'，从浏览器层面禁止任何网络请求；源码中 0 个外链、无 fetch/XHR。</p>
+    </details>
+    <details class="reveal">
+      <summary data-i18n="faq.q5">为什么叫“可逆混淆”而不是加密？</summary>
+      <p data-i18n="faq.a5">因为算法公开、无口令 —— 任何人拿到同算法同尺寸的图片都能还原。它适合分享前的“一眼看不出”和防误看，不适合存放机密。</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top">
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0E7C74"/><path d="M16 22h32M16 42h32M32 22v20" stroke="#FFC53D" stroke-width="6" stroke-linecap="round"/></svg>
+          Gilbert <span>Obfuscator</span>
+        </a>
+        <p class="small" data-i18n="foot.tag">单文件图像混淆 / 解混淆工具 · Gilbert 曲线置换 · 纯本地零网络。</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.docs">文档</h4>
+        <ul>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator#readme" target="_blank" rel="noopener">README（中文）</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/README.en.md" target="_blank" rel="noopener">README (English)</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/USAGE.md" target="_blank" rel="noopener" data-i18n="foot.usage">使用手册</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/ALGORITHM.md" target="_blank" rel="noopener" data-i18n="foot.algo">算法说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot.lang">多国语言</h4>
+        <ul>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/README.md">简体中文</a> · <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/README.en.md">English</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/README.ko.md">한국어</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/de.md">Deutsch</a> · <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/fr.md">Français</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/es.md">Español</a> · <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/pt.md">Português</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/ru.md">Русский</a> · <a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/docs/i18n/ar.md">العربية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases" target="_blank" rel="noopener">Releases</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></li>
+          <li><a href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener">Made by Banana</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gilbert Obfuscator · MIT</span>
+      <span data-i18n="foot.made">Made with ♥ by Banana（宋沅鸿）</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ i18n ============ */
+const I18N = {
+  zh: {},
+  en: {
+    'nav.feat':'Features','nav.algo':'Algorithm','nav.shot':'Screenshot decode','nav.compat':'Compatibility','nav.faq':'FAQ','nav.docs':'Docs','nav.try':'Open app',
+    'hero.h1a':'Scramble an image beyond recognition,','hero.h1b':'restore it locally in one click',
+    'hero.p':'A single-file image obfuscation / de-obfuscation tool. Pixel-exact Gilbert curve permutation, stackable 1–100 times; obfuscation and de-obfuscation are strict inverses. Auto decode and screenshot decode find the clearest result for you.',
+    'hero.cta1':'Open the app','hero.cta3':'Download single file','hero.live':'LIVE DEMO','hero.state':'State','hero.hint':'Click the image to toggle obfuscate ⇄ restore',
+    'nav.run':'Run here','nav.back':'← Main site','run.eyebrow':'RUN IN PAGE','run.h2':'Run it right here','run.p':'No download, no redirect: the complete tool is embedded below. Pick an image to obfuscate, auto-decode or screenshot-decode — all locally in your browser.','run.hint':'The embed is an iframe of a separate page; you can also <a href="./app.html" target="_blank" rel="noopener">open the full tool in a new window ↗</a>.',
+    'stat.1l':'rounds (max · default 20)','stat.2l':'auto-decode candidates (41 default · 201 max)','stat.3l':'network requests','stat.4l':'HTML file',
+    'feat.eyebrow':'FEATURES','feat.h2':'One file, obfuscation and restore pushed to the limit',
+    'feat.p':'From manual single rounds to a 100-round overview, from auto sharpness search to automatic screenshot cropping — all inside your browser.',
+    'feat.1t':'Auto mode','feat.1d':'Build obfuscation chain 1→R and de-obfuscation chain 1→R in one click (R = auto range: default 20 → 40 thumbnails; max 100 → 200). The R-th reverse step restores exactly.',
+    'feat.2t':'Auto decode','feat.2d':'Not sure how many rounds? Set the auto range (default 20 → 41 candidates, max 100 → 201), score them by sharpness (MAD) and rank them to reveal the clearest one.',
+    'feat.3t':'Screenshot decode','feat.3d':'Detect the scrambled block inside a screenshot (ignoring bars, text, buttons), crop at original pixels (no scaling), then decode.',
+    'feat.4t':'Single mode','feat.4d':'Prefer manual control? Set N (1–100), obfuscate N or de-obfuscate N times, download the result directly.',
+    'feat.5t':'Local · zero network','feat.5d':'One file, no CDN, no analytics; CSP connect-src \u0027none\u0027 blocks every network request at browser level.',
+    'feat.6t':'Lossless PNG output','feat.6d':'Single frame, best result, cropped block and a 4-column overview sheet — all lossless PNG, never recompressed.',
+    'algo.eyebrow':'ALGORITHM','algo.h2':'Gilbert curve + golden-ratio step',
+    'algo.p':'The same algorithm as xiaofanqiehunxiao.com: flatten 2D pixels into 1D along a Gilbert space-filling curve, shift the whole sequence by L and lay it back. Pixel-exact reversible, no parameters, stackable.',
+    'algo.s1t':'Curve order','algo.s1d':'A Gilbert curve visits every pixel exactly once, giving a visiting order u of length N = W×H.',
+    'algo.s2t':'Golden step','algo.s2d':'L = round((√5 − 1) / 2 × N) ≈ 0.618 × N, uniquely determined by the image size.',
+    'algo.s3t':'Shift and restore','algo.s3d':'Obfuscation moves the curve sequence right by L, de-obfuscation moves it left by L — they cancel exactly.',
+    'algo.cap':'Gilbert curve (22×22)',
+    'shot.eyebrow':'SCREENSHOT DECODE','shot.h2':'Black bars, text, buttons? Cut the block out first, then decode',
+    'shot.p':'Drop a screenshot in: the background is estimated, the scrambled block is segmented and cropped at original pixels (no scaling), then 1–100 de-obfuscation rounds are tried and the clearest wins.',
+    'shot.1t':'Detect','shot.1d':'Border samples → background colour → foreground mask → row/column projection segmentation → candidate rectangles (top 6 by area + full-image fallback).',
+    'shot.2t':'Crop (no scaling)','shot.2d':'Each candidate is cut at original pixels (1:1) and then tested with 1–100 de-obfuscation rounds.',
+    'shot.3t':'Decode','shot.3d':'Lowest MAD wins; below threshold, edges get ±1/±2 px refinement and the result is reported with reasons.',
+    'shot.m1':'Screenshot + box','shot.m2':'Cropped block (raw)','shot.m3':'Decoded result',
+    'compat.eyebrow':'COMPATIBILITY','compat.h2':'What can be decoded, what cannot','compat.p':'Reversibility only depends on whether pixels were kept intact. Understand this boundary and “it won’t decode” stops being a mystery.',
+    'compat.th1':'Scenario','compat.th2':'Verdict',
+    'compat.r1a':'Original-size obfuscated image (lossless PNG, not recompressed)','compat.r2a':'xiaofanqiehunxiao.com output at same size (JPEG 0.95, slight colour drift possible)','compat.r3a':'Compressed by WeChat / a platform, or rescaled (incl. screenshots of a scaled phone preview)','compat.r4a':'Screenshot with bars / text / buttons, block at 1:1 pixels','compat.r5a':'Text glued to the image, busy wallpaper',
+    'cta.h2':'Ready to use','cta.p':'Open the online app, or download the single HTML file for offline use — no install, no account, no internet.',
+    'cta.b1':'Open online','cta.b2':'Download v1.2.0','cta.b3':'GitHub repository',
+    'faq.eyebrow':'FAQ','faq.h2':'Frequently asked',
+    'faq.q1':'Is it interoperable with xiaofanqiehunxiao.com?',
+    'faq.a1':'Same algorithm: Gilbert curve order + golden-ratio shift, byte-verified against that site’s script (curve order 11 sizes, encode/decode 4 sizes). Same-size, uncompressed images decode each other; that site saves JPEG 0.95, so slight colour drift is possible.',
+    'faq.q2':'Why do some images fail to decode?',
+    'faq.a2':'Almost always because the image was rescaled: platform resizing, WeChat compression, or a screenshot of a phone-scaled preview. Interpolation breaks the pixel mapping and it is mathematically unrecoverable.',
+    'faq.q3':'How does screenshot decode find the image?',
+    'faq.a3':'The median of border samples gives the background colour; pixels differing from it become the foreground mask; row/column projection segmentation yields candidate rectangles, then a decode check (does MAD drop sharply after 1–100 de-obfuscation rounds?) tells which one is the real scrambled block.',
+    'faq.q4':'Does it upload my images? How is privacy ensured?',
+    'faq.a4':'No. Everything runs locally in the browser; single file, no CDN, no external fonts; the page CSP sets default-src \u0027none\u0027 and connect-src \u0027none\u0027, blocking any request at browser level; source has 0 external links and no fetch/XHR.',
+    'faq.q5':'Why “reversible obfuscation” and not encryption?',
+    'faq.a5':'Because the algorithm is public and parameter-free — anyone with the same algorithm and size can restore it. It fits “unreadable at a glance” sharing and casual privacy, not secrets.',
+    'foot.tag':'Single-file image obfuscation / de-obfuscation · Gilbert curve permutation · local, zero network.','foot.docs':'Docs','foot.usage':'User manual','foot.algo':'Algorithm notes','foot.lang':'Languages','foot.made':'Made with ♥ by Banana (宋沅鸿)'
+  }
+};
+
+function applyLang(lang){
+  const dict = lang === 'en' ? I18N.en : null;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (!el.dataset.zh) el.dataset.zh = el.innerHTML;
+    el.innerHTML = dict && dict[key] ? dict[key] : el.dataset.zh;
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  try { localStorage.setItem('go-lang', lang); } catch(e){}
+  if (typeof refreshDemoState === 'function') refreshDemoState();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+try { const saved = localStorage.getItem('go-lang'); if (saved === 'en') applyLang('en'); else if (!saved && !/^zh/i.test(navigator.language || 'zh')) applyLang('en'); } catch(e){}
+
+/* ============ Gilbert algorithm (demo) ============ */
+function gilbertOrder(W, H){
+  const N = W * H, order = new Int32Array(N);
+  let k = 0;
+  function p(x, y, ax, ay, bx, by){
+    const w = Math.abs(ax + ay), h = Math.abs(bx + by);
+    const dax = Math.sign(ax), day = Math.sign(ay), dbx = Math.sign(bx), dby = Math.sign(by);
+    if (h === 1){ for (let i = 0; i < w; i++){ order[k++] = y * W + x; x += dax; y += day; } return; }
+    if (w === 1){ for (let i = 0; i < h; i++){ order[k++] = y * W + x; x += dbx; y += dby; } return; }
+    let ax2 = Math.floor(ax / 2), ay2 = Math.floor(ay / 2), bx2 = Math.floor(bx / 2), by2 = Math.floor(by / 2);
+    const w2 = Math.abs(ax2 + ay2), h2 = Math.abs(bx2 + by2);
+    if (2 * w > 3 * h){
+      if ((w2 % 2) && w > 2){ ax2 += dax; ay2 += day; }
+      p(x, y, ax2, ay2, bx, by);
+      p(x + ax2, y + ay2, ax - ax2, ay - ay2, bx, by);
+    } else {
+      if ((h2 % 2) && h > 2){ bx2 += dbx; by2 += dby; }
+      p(x, y, bx2, by2, ax2, ay2);
+      p(x + bx2, y + by2, ax, ay, bx - bx2, by - by2);
+      p(x + (ax - dax) + (bx2 - dbx), y + (ay - day) + (by2 - dby), -bx2, -by2, -(ax - ax2), -(ay - ay2));
+    }
+  }
+  if (W >= H) p(0, 0, W, 0, 0, H); else p(0, 0, 0, H, W, 0);
+  return order;
+}
+function shiftCurve(src, W, H, order, L, dir){
+  const N = W * H, dst = new Uint8ClampedArray(src.length);
+  for (let s = 0; s < N; s++){
+    let t = s + L; if (t >= N) t -= N;
+    const a = order[s] * 4, b = order[t] * 4;
+    if (dir > 0){ dst[b] = src[a]; dst[b+1] = src[a+1]; dst[b+2] = src[a+2]; dst[b+3] = src[a+3]; }
+    else { dst[a] = src[b]; dst[a+1] = src[b+1]; dst[a+2] = src[b+2]; dst[a+3] = src[b+3]; }
+  }
+  return dst;
+}
+
+/* ============ live demo canvas ============ */
+(function(){
+  const cv = document.getElementById('demo');
+  if (!cv) return;
+  const W = cv.width, H = cv.height, ctx = cv.getContext('2d');
+  const img = ctx.createImageData(W, H);
+  /* procedural art */
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){
+    const i = (y * W + x) * 4;
+    const dx = x - W * 0.5, dy = y - H * 0.52, r = Math.sqrt(dx * dx + dy * dy) / (W * 0.5);
+    let R, G, B;
+    const light = Math.max(0, 1 - r * 0.95);
+    R = 18 + 215 * light * (0.55 + 0.45 * Math.sin((x + y) / 22));
+    G = 40 + 160 * light * (0.6 + 0.4 * Math.cos((x - y) / 26));
+    B = 70 + 150 * light * (0.5 + 0.5 * Math.sin(x / 31 + y / 41));
+    if (r < 0.24){ R = 255 * (0.75 + 0.25 * Math.sin(x / 3)); G = 200; B = 70; }
+    const band = ((x - y + 900) % 70);
+    if (band < 8){ R = Math.min(255, R + 70); G = Math.min(255, G + 60); B = Math.min(255, B + 30); }
+    img.data[i] = R; img.data[i+1] = G; img.data[i+2] = B; img.data[i+3] = 255;
+  }
+  const orig = new Uint8ClampedArray(img.data);
+  const order = gilbertOrder(W, H), N = W * H;
+  const L = Math.round((Math.sqrt(5) - 1) / 2 * N);
+  const obf = shiftCurve(orig, W, H, order, L, 1);
+  /* scale around curve shift for the demo: keep all 360 px */
+  let state = 0; /* 0 orig, 1 obf, 2 orig (restored) */
+  window.refreshDemoState = function(){
+    const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+    const label = document.getElementById('demoState');
+    if (!label) return;
+    label.textContent = state === 0
+      ? (lang === 'en' ? 'Original' : '原图')
+      : (state === 1 ? (lang === 'en' ? 'Obfuscated ×1' : '混淆 ×1') : (lang === 'en' ? 'Restored (100%)' : '还原（100%）'));
+  };
+  function draw(){
+    const data = state === 0 ? orig : (state === 1 ? obf : orig);
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(data), W, H), 0, 0);
+    refreshDemoState();
+  }
+  cv.addEventListener('click', () => { state = state === 0 ? 1 : (state === 1 ? 2 : 0); draw(); });
+  draw();
+})();
+
+/* ============ curve animation ============ */
+(function(){
+  const cv = document.getElementById('curve');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  const S = cv.width, pad = 26;
+  const N = 22, W = N, H = N;
+  const order = gilbertOrder(W, H);
+  const cell = (S - pad * 2) / N;
+  const pts = [];
+  for (let i = 0; i < order.length; i++){ const x = order[i] % W, y = (order[i] / W) | 0; pts.push([pad + (x + .5) * cell, pad + (y + .5) * cell]); }
+  const total = pts.length;
+  document.getElementById('curvePts').textContent = total;
+  let prog = 0, hold = 0;
+  function frame(){
+    ctx.clearRect(0, 0, S, S);
+    /* faint dots */
+    ctx.fillStyle = 'rgba(159,243,234,.16)';
+    for (const [x, y] of pts) ctx.fillRect(x - 1, y - 1, 2, 2);
+    const cnt = Math.min(total, Math.ceil(prog));
+    if (cnt > 1){
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(43,192,174,.22)'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < cnt; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+      ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(255,197,61,.95)';
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < cnt; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.stroke();
+      const [tx, ty] = pts[cnt - 1];
+      ctx.fillStyle = '#FFC53D'; ctx.beginPath(); ctx.arc(tx, ty, 4.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(255,197,61,.25)'; ctx.beginPath(); ctx.arc(tx, ty, 9, 0, 6.283); ctx.fill();
+    }
+    if (prog < total) prog += Math.max(2, total / 260);
+    else { hold++; if (hold > 90){ prog = 0; hold = 0; } }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ============ scroll reveal ============ */
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){ els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  els.forEach((e, i) => { e.style.transitionDelay = ((i % 6) * 60) + 'ms'; io.observe(e); });
+})();
+</script>
+</body>
+</html>
