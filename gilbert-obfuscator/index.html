@@ -7,7 +7,7 @@
 <meta name="description" content="单文件图像混淆 / 解混淆工具：Gilbert 空间填充曲线逐像素置换，1–100 次任意叠加，自动解码与截图解码，纯本地零网络请求。">
 <meta property="og:title" content="Gilbert Obfuscator — 图像混淆 / 解混淆">
 <meta property="og:description" content="Gilbert 曲线像素置换 · 单文件 HTML · 1–100 次叠加 · 自动解码 · 截图解码 · 纯本地">
-<meta property="og:image" content="https://www.huiye-biotech.com/gilbert-obfuscator/assets/cover.svg">
+<meta property="og:image" content="https://songyuanhong-nnn.github.io/gilbert-obfuscator/assets/cover.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E7C74'/%3E%3Cpath d='M16 22h32M16 42h32M32 22v20' stroke='%23FFC53D' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -257,7 +257,7 @@ footer .small{color:var(--dim);font-size:12.8px;line-height:1.8}
         <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases/latest" target="_blank" rel="noopener" data-i18n="hero.cta3">下载单文件</a>
       </div>
-      <p class="meta">v1.2.0 · MIT · single HTML · 0 requests</p>
+      <p class="meta">v1.7.1 · MIT · single HTML · 0 requests</p>
     </div>
 
     <div class="stage">
@@ -276,8 +276,8 @@ footer .small{color:var(--dim);font-size:12.8px;line-height:1.8}
 <!-- STATS -->
 <section class="stats">
   <div class="wrap stats-grid">
-    <div class="stat reveal"><b>100</b><span data-i18n="stat.1l">次任意叠加（上限 · 默认 20）</span></div>
-    <div class="stat reveal"><b>41</b><span data-i18n="stat.2l">自动解码候选（默认 · 上限 201）</span></div>
+    <div class="stat reveal"><b>100</b><span data-i18n="stat.1l">次任意叠加（上限 · 默认 16）</span></div>
+    <div class="stat reveal"><b>33</b><span data-i18n="stat.2l">自动解码候选（默认 · 上限 201）</span></div>
     <div class="stat reveal"><b>0</b><span data-i18n="stat.3l">网络请求</span></div>
     <div class="stat reveal"><b>1</b><span data-i18n="stat.4l">个 HTML 文件</span></div>
   </div>
@@ -310,12 +310,12 @@ footer .small{color:var(--dim);font-size:12.8px;line-height:1.8}
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="11" cy="17" r="1.4"/></svg></div>
         <h3 data-i18n="feat.1t">自动模式</h3>
-        <p data-i18n="feat.1d">一键生成 1→R 次混淆链与 1→R 次解混淆链（R = 自动范围，默认 20 → 40 张；最大 100 → 200 张），第 R 次逆解精确还原。</p>
+        <p data-i18n="feat.1d">一键生成 1→R 次混淆链与 1→R 次解混淆链（R = 自动范围，默认 16 → 32 张；最大 100 → 200 张），第 R 次逆解精确还原。</p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8.5 11h5M11 8.5v5"/></svg></div>
         <h3 data-i18n="feat.2t">自动解码</h3>
-        <p data-i18n="feat.2d">不知道混淆了几次？对 1 + 2R 个候选（默认 20 → 41 个；最大 100 → 201 个）逐一评估清晰度（MAD），排序给出最清晰结果。</p>
+        <p data-i18n="feat.2d">不知道混淆了几次？对 1 + 2R 个候选（默认 16 → 33 个；最大 100 → 201 个）逐一评估清晰度（MAD），排序给出最清晰结果。</p>
       </div>
       <div class="card reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 5v14M16 5v14M4 9h16M4 15h16"/></svg></div>
@@ -429,7 +429,7 @@ L = <span class="k">round</span>((<span class="t">√5</span> − <span class="t
       <p data-i18n="cta.p">打开在线版，或下载单文件 HTML 离线使用 —— 无需安装、无需账号、无需联网。</p>
       <div class="row">
         <a class="btn btn-gold" href="./app.html" data-i18n="cta.b1">在线打开</a>
-        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases/latest" target="_blank" rel="noopener" data-i18n="cta.b2">下载 v1.2.0</a>
+        <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator/releases/latest" target="_blank" rel="noopener" data-i18n="cta.b2">下载 v1.7.1</a>
         <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/Gilbert-Obfuscator" target="_blank" rel="noopener" data-i18n="cta.b3">GitHub 仓库</a>
       </div>
       <p class="cta-note">MIT License · Made by Banana</p>
@@ -525,7 +525,7 @@ const I18N = {
     'hero.p':'A single-file image obfuscation / de-obfuscation tool. Pixel-exact Gilbert curve permutation, stackable 1–100 times; obfuscation and de-obfuscation are strict inverses. Auto decode and screenshot decode find the clearest result for you.',
     'hero.cta1':'Open the app','hero.cta3':'Download single file','hero.live':'LIVE DEMO','hero.state':'State','hero.hint':'Click the image to toggle obfuscate ⇄ restore',
     'nav.run':'Run here','nav.back':'← Main site','run.eyebrow':'RUN IN PAGE','run.h2':'Run it right here','run.p':'No download, no redirect: the complete tool is embedded below. Pick an image to obfuscate, auto-decode or screenshot-decode — all locally in your browser.','run.hint':'The embed is an iframe of a separate page; you can also <a href="./app.html" target="_blank" rel="noopener">open the full tool in a new window ↗</a>.',
-    'stat.1l':'rounds (max · default 20)','stat.2l':'auto-decode candidates (41 default · 201 max)','stat.3l':'network requests','stat.4l':'HTML file',
+    'stat.1l':'rounds (max · default 16)','stat.2l':'auto-decode candidates (33 default · 201 max)','stat.3l':'network requests','stat.4l':'HTML file',
     'feat.eyebrow':'FEATURES','feat.h2':'One file, obfuscation and restore pushed to the limit',
     'feat.p':'From manual single rounds to a 100-round overview, from auto sharpness search to automatic screenshot cropping — all inside your browser.',
     'feat.1t':'Auto mode','feat.1d':'Build obfuscation chain 1→R and de-obfuscation chain 1→R in one click (R = auto range: default 20 → 40 thumbnails; max 100 → 200). The R-th reverse step restores exactly.',
@@ -550,7 +550,7 @@ const I18N = {
     'compat.th1':'Scenario','compat.th2':'Verdict',
     'compat.r1a':'Original-size obfuscated image (lossless PNG, not recompressed)','compat.r2a':'xiaofanqiehunxiao.com output at same size (JPEG 0.95, slight colour drift possible)','compat.r3a':'Compressed by WeChat / a platform, or rescaled (incl. screenshots of a scaled phone preview)','compat.r4a':'Screenshot with bars / text / buttons, block at 1:1 pixels','compat.r5a':'Text glued to the image, busy wallpaper',
     'cta.h2':'Ready to use','cta.p':'Open the online app, or download the single HTML file for offline use — no install, no account, no internet.',
-    'cta.b1':'Open online','cta.b2':'Download v1.2.0','cta.b3':'GitHub repository',
+    'cta.b1':'Open online','cta.b2':'Download v1.7.1','cta.b3':'GitHub repository',
     'faq.eyebrow':'FAQ','faq.h2':'Frequently asked',
     'faq.q1':'Is it interoperable with xiaofanqiehunxiao.com?',
     'faq.a1':'Same algorithm: Gilbert curve order + golden-ratio shift, byte-verified against that site’s script (curve order 11 sizes, encode/decode 4 sizes). Same-size, uncompressed images decode each other; that site saves JPEG 0.95, so slight colour drift is possible.',
