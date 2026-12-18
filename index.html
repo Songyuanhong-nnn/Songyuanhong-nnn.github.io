@@ -117,6 +117,16 @@
   .foot-links a:hover{color:var(--teal)}
 
   .reveal{animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both}
+
+  .promo-wrap{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:#0C1817;box-shadow:0 26px 70px rgba(0,0,0,.42)}
+  .promo-wrap:before{content:"";position:absolute;inset:-1px;border-radius:18px;pointer-events:none;
+    background:radial-gradient(600px 220px at 14% 0%,rgba(43,192,174,.22),transparent 70%);z-index:2}
+  .promo-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#061619}
+  .promo-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;
+    border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:rgba(14,26,25,.7)}
+  .promo-meta .go{margin-left:auto}
+  @media(max-width:560px){.promo-meta{font-size:11px;padding:10px 12px}}
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){.reveal{animation:none}}
 
@@ -139,6 +149,7 @@
       <div><b>Songyuanhong-nnn</b><br><span>Projects &amp; Notes</span></div>
     </a>
     <div class="nav-links">
+      <a href="#promo" data-i18n="nav.promo">宣传片</a>
       <a href="#projects" data-i18n="nav.projects">项目</a>
       <a href="#sites" data-i18n="nav.sites">子站</a>
       <a href="#about" data-i18n="nav.about">关于</a>
@@ -175,6 +186,28 @@
     </div>
   </div>
 </header>
+
+<section id="promo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="sec.promo">宣传片</h2>
+      <p data-i18n="sec.promo.note">30 秒看完 BatteryLink：跨设备电量、拓扑与远程控制。</p>
+    </div>
+    <div class="promo-wrap reveal">
+      <video class="promo-video" controls muted loop playsinline preload="metadata"
+             poster="batterylink-promo-poster.jpg">
+        <source src="batterylink-promo-720p.mp4" type="video/mp4">
+      </video>
+      <div class="promo-meta">
+        <span class="chip">30 s</span>
+        <span class="chip">60 fps</span>
+        <span class="chip">720p · 网页版</span>
+        <span class="chip">H.264</span>
+        <a class="go" href="https://github.com/Songyuanhong-nnn/BatteryLink" target="_blank" rel="noopener">BatteryLink ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="projects">
   <div class="wrap">
@@ -302,7 +335,8 @@
 
 <script>
 const D={
- "nav.projects":["项目","Projects"],"nav.sites":["子站","Sub-sites"],"nav.about":["关于","About"],
+ "nav.projects":["项目","Projects"],"nav.sites":["子站","Sub-sites"],"nav.about":["关于","About"],"nav.promo":["宣传片","Promo"],
+ "sec.promo":["宣传片","Promo"],"sec.promo.note":["30 秒看完 BatteryLink：跨设备电量、拓扑与远程控制。","30 seconds on BatteryLink: cross-device battery, topology and remote control."],
  "hero.title":["把想法做成<br><em>能跑起来的东西</em>","Turning ideas into<br><em>things that actually run</em>"],
  "hero.sub":["GitHub 账号 Songyuanhong-nnn 的主页：开源项目、Android 跨设备工具、AI Agent 与生物信息脚本。这里做索引，具体项目在各自仓库或子站展开。",
              "Home of the GitHub account Songyuanhong-nnn: open-source projects, Android cross-device tooling, AI agents and bioinformatics scripts. This page is the index; details live in each repo or sub-site."],
