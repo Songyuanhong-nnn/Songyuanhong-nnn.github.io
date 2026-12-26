@@ -19,7 +19,7 @@
 - **网页云端版**：邮箱 + 密码注册 / 登录、邮箱验证码找回密码；累计工分榜与使用时长榜（只显示昵称）；数据行级隔离保护。
 - **本地优先**：数据默认只存本机；AI 配置、OCR、专注、组件对所有人开放，无广告、无内购。
 
-当前版本：**v2.7.4**（Android 8.0+ · 跨端网页 / PWA · Windows 桌面版 · iOS 源码工程）
+当前版本：**v2.7.5**（Android 8.0+ · 跨端网页 / PWA · Windows 桌面版 · iOS 源码工程）
 
 ## 怎么下载
 
@@ -27,7 +27,7 @@
 
 ### Android
 
-1. 下载 APK：[`zhaoxi-v2.7.4.apk`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/zhaoxi-v2.7.4.apk)（约 17.3 MB，versionCode 274）或 [官方站点直链](https://songyuanhong-nnn.github.io/zhaoxi/assets/zhaoxi-v2.7.4.apk)
+1. 下载 APK：[`zhaoxi-v2.7.5.apk`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/zhaoxi-v2.7.5.apk)（约 17.3 MB，versionCode 275）或 [官方站点直链](https://songyuanhong-nnn.github.io/zhaoxi/assets/zhaoxi-v2.7.5.apk)
 2. 点开安装包，允许「安装未知应用」，一路下一步；覆盖安装会保留已有数据
 3. 也可以到 [Releases 最新版](https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest) 下载，应用内会自动检查更新
 
@@ -39,14 +39,14 @@
 
 ### Windows
 
-1. 到 [Releases 最新版](https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest) 下载 `zhaoxi-pc-v2.7.4.exe`（约 9.3 MB）
+1. 到 [Releases 最新版](https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest) 下载 `zhaoxi-pc-v2.7.5.exe`（约 9.3 MB）
 2. 双击运行，会用 Edge / Chrome 的应用窗口打开，数据存在本机
 
 ### 网页版 / 跨端包 / iOS 源码
 
 - 任意浏览器直接打开：[在线网页版](https://songyuanhong-nnn.github.io/zhaoxi/webapp/)（账号与排行榜只在[云服务地址](https://zhaoxi-rank.app.workbuddy.host/)登录）
-- 自托管：下载 [`Zhaoxi-Web-v2.7.4.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/Zhaoxi-Web-v2.7.4.zip)，解压后用任意静态服务器打开
-- 原生 iOS 壳：下载 [`zhaoxi-ios-v2.7.4-source.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/zhaoxi-ios-v2.7.4-source.zip)，用 Xcode 打开并填自己的开发团队后签名安装
+- 自托管：下载 [`Zhaoxi-Web-v2.7.5.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/Zhaoxi-Web-v2.7.5.zip)，解压后用任意静态服务器打开
+- 原生 iOS 壳：下载 [`zhaoxi-ios-v2.7.5-source.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/zhaoxi-ios-v2.7.5-source.zip)，用 Xcode 打开并填自己的开发团队后签名安装
 
 更多截图、教程和验证说明：[产品官网](https://songyuanhong-nnn.github.io/zhaoxi/) · [八国语言图文教程](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html) · [自动识别设备的安装向导](https://songyuanhong-nnn.github.io/zhaoxi/install.html)
 
@@ -65,10 +65,10 @@
 
 ### How to install
 
-- **Android**: download [`zhaoxi-v2.7.4.apk`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/zhaoxi-v2.7.4.apk) (~17.3 MB, Android 8.0+), open it and allow "install unknown apps".
+- **Android**: download [`zhaoxi-v2.7.5.apk`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/zhaoxi-v2.7.5.apk) (~17.3 MB, Android 8.0+), open it and allow "install unknown apps".
 - **iPhone / iPad**: open the [web app](https://songyuanhong-nnn.github.io/zhaoxi/webapp/) in Safari → Share → "Add to Home Screen". It works offline and keeps data on device.
-- **Windows**: download `zhaoxi-pc-v2.7.4.exe` from [Releases](https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest) and double-click it.
-- **Any OS / web**: use the [online web app](https://songyuanhong-nnn.github.io/zhaoxi/webapp/) directly, or self-host [`Zhaoxi-Web-v2.7.4.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/Zhaoxi-Web-v2.7.4.zip).
-- **iOS native shell**: download [`zhaoxi-ios-v2.7.4-source.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.4/zhaoxi-ios-v2.7.4-source.zip) and sign it in Xcode with your own team.
+- **Windows**: download `zhaoxi-pc-v2.7.5.exe` from [Releases](https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest) and double-click it.
+- **Any OS / web**: use the [online web app](https://songyuanhong-nnn.github.io/zhaoxi/webapp/) directly, or self-host [`Zhaoxi-Web-v2.7.5.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/Zhaoxi-Web-v2.7.5.zip).
+- **iOS native shell**: download [`zhaoxi-ios-v2.7.5-source.zip`](https://github.com/Songyuanhong-nnn/zhaoxi/releases/download/v2.7.5/zhaoxi-ios-v2.7.5-source.zip) and sign it in Xcode with your own team.
 
 Product site: <https://songyuanhong-nnn.github.io/zhaoxi/> · Tutorials in 8 languages: <https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html>
