@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Songyuanhong-nnn · Projects &amp; Notes</title>
-<meta name="description" content="朝夕 Zhaoxi：离线优先的日程与专注 App（Android + 跨端网页）。一句话自动拆解任务、日历排期、像素小镇专注、4×4 习惯组件；开源项目与作品集。">
+<meta name="description" content="Songyuanhong-nnn 的项目主页：朝夕 Zhaoxi（离线优先的日程与专注 App）、矩阵化简器 MatrixReducer（离线矩阵工具）、BatteryLink 与更多开源作品。">
 <link rel="icon" href="logo.png">
 <style>
   :root{
@@ -142,6 +142,23 @@
   .card .go{color:var(--teal);font-weight:700;text-decoration:none}
   .card .go:hover{text-decoration:underline}
   .card code{font-family:var(--serif);font-size:12.5px;color:#CFE3DF}
+
+  /* ---------- polish ---------- */
+  html{scroll-padding-top:74px}
+  section{scroll-margin-top:74px}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+  .reveal{animation:none;opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1 !important;transform:none !important;transition:none !important}}
+  .tag.new{color:var(--teal);border-color:rgba(43,192,174,.45)}
+  .tag-sub{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B9CCC9;border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+  .subsite .txt h4 .tag-sub{font-size:9px;padding:1px 7px;margin-left:6px;letter-spacing:.08em;vertical-align:1px}
+  .subsites>a:first-child{grid-column:span 2}
+  .subsites>a:first-child .bg{opacity:.42}
+  @media(max-width:880px){.subsites>a:first-child{grid-column:auto}}
+  .hero-now{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-top:20px;background:rgba(255,255,255,.02)}
+  .hero-now i{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(43,192,174,.16);font-style:normal;flex:none}
+  .hero-now b{color:var(--txt);font-weight:600}
 </style>
 </head>
 <body>
@@ -183,6 +200,7 @@
       <a class="btn btn-ghost" href="https://songyuanhong-nnn.github.io/zhaoxi/webapp/" target="_blank" rel="noopener" data-i18n="cta.web">打开网页版 · iPhone / PC</a>
       <a class="btn btn-ghost" href="https://github.com/Songyuanhong-nnn/zhaoxi/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
     </div>
+    <div class="hero-now reveal"><i></i><b data-i18n="hero.now">最新：矩阵化简器 MatrixReducer v1.7.0</b></div>
 
     <div class="stats reveal">
       <div class="stat"><b>v2.11.0</b><span data-i18n="s.ver">当前版本</span></div>
@@ -263,6 +281,11 @@
         <p data-i18n="p.zhaoxi">离线优先的 Android + 跨端网页（iPhone / Android / Windows / macOS / Linux）学习与自律工具（内置离线 OCR + 整页版面分析：拍课表 / 准考证自动转正、分区、多份分别识别，不联网、不用配 AI）：一句话拆成作业 / 考试 / 会议 / 任务，日历与课表智能排期，像素小镇专注与居民互动（吃饭 / 打工 / 钓鱼 / 套圈），内置每日英语新闻与自动打卡，同一个 WiFi 与电脑/手机联机一起专注，4×4 习惯日历组件，网页云端版支持邮箱注册登录、工分榜与使用时长榜，中文 / English 全界面。</p>
         <div class="foot"><span class="chip">Kotlin · Android · Web</span><span class="go" data-i18n="p.zhaoxi.go">产品官网 / 下载 ↗</span></div>
       </a>
+      <a class="card feature reveal" href="https://songyuanhong-nnn.github.io/MatrixReducer/" target="_blank" rel="noopener">
+        <h3>矩阵化简器 MatrixReducer <span class="tag new">v1.7.0</span></h3>
+        <p data-i18n="p.matrix">单文件离线矩阵工具：行最简形（RREF）、逐步演示、手写识别（分数 / 复数）、练习模式与在线训练。Android APK + 网页版双端可用。</p>
+        <div class="foot"><span class="chip">HTML · Android</span><span class="go" data-i18n="p.matrix.go">项目主页 / 8 语言教程 ↗</span></div>
+      </a>
       <a class="card reveal" href="gilbert-obfuscator/" target="_blank" rel="noopener">
         <h3>Gilbert Obfuscator</h3>
         <p data-i18n="p.gilbert">单文件图片混淆 / 解混淆工具：Gilbert 曲线置换，1–100 次叠加（默认 16），一键解码 / 手动裁剪 / 多图批量，可在网页里直接运行。</p>
@@ -314,9 +337,9 @@
       <p data-i18n="sec.s.note">主站做索引，独立站点承载具体内容。</p>
     </div>
     <div class="subsites">
-      <a class="subsite reveal" href="huiye/">
-        <div class="bg" style="background-image:url('p_ai_app.webp')"></div><div class="veil"></div>
-        <div class="txt"><h4 data-i18n="site.huiye">辉晔生物</h4><span data-i18n="site.huiye.d">RPA-CRISPR 掌上呼吸道健康方案 /huiye/</span></div>
+      <a class="subsite reveal" href="https://songyuanhong-nnn.github.io/MatrixReducer/" target="_blank" rel="noopener">
+        <div class="bg" style="background-image:url('matrix-cover.webp')"></div><div class="veil"></div>
+        <div class="txt"><h4>矩阵化简器 MatrixReducer <span class="tag-sub" data-i18n="badge.sub">子项目</span></h4><span data-i18n="site.matrix.d">离线矩阵化简 · 手写识别 · 分数与复数 /MatrixReducer/</span></div>
       </a>
       <a class="subsite reveal" href="https://songyuanhong-nnn.github.io/zhaoxi/" target="_blank" rel="noopener">
         <div class="bg" style="background-image:url('https://songyuanhong-nnn.github.io/zhaoxi/assets/img/cover-16x9.jpg')"></div><div class="veil"></div>
@@ -334,6 +357,10 @@
         <div class="bg" style="background-image:url('gilbert-obfuscator/assets/cover.svg')"></div><div class="veil"></div>
         <div class="txt"><h4>Gilbert Obfuscator</h4><span data-i18n="site.gilbert.d">图片混淆 / 解混淆 · 网页内直接运行</span></div>
       </a>
+      <a class="subsite reveal" href="huiye/">
+        <div class="bg" style="background-image:url('p_ai_app.webp')"></div><div class="veil"></div>
+        <div class="txt"><h4 data-i18n="site.huiye">辉晔生物</h4><span data-i18n="site.huiye.d">RPA-CRISPR 掌上呼吸道健康方案（子项目）/huiye/</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -350,10 +377,11 @@
         <p data-i18n="a.p2">技术上偏向 <em>生物信息</em> 与 <em>AI 工具链</em>：Python 串流程，MCP 让模型能操作本地软件，Kotlin 写能装进兜里的 Android 应用。偏好可复现、能交付的东西。</p>
         <p data-i18n="a.p3">联系方式只保留 GitHub：<a href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener" style="color:var(--teal)">@Songyuanhong-nnn</a>。欢迎 Issue 讨论。</p>
         <div class="tl">
+          <div><b>2026 · 矩阵化简器 MatrixReducer v1.7.0</b><span>单文件离线矩阵工具 · 手写识别（分数 / 复数）· 逐步演示 · 练习与在线训练</span></div>
           <div><b>2026 · 朝夕 Zhaoxi v2.11.0</b><span>像素小镇生活 · 内置英语新闻自动打卡 · 账号与排行榜（云服务）· 安卓 / 网页 / Windows / iOS 源码</span></div>
           <div><b>2026 · BatteryLink v2.2</b><span>跨设备电量与远程控制，BLE + 局域网双通道</span></div>
           <div><b>2026 · origin-mcp</b><span>让 AI 助手驱动 Origin 绘图</span></div>
-          <div><b>2025 · 辉晔生物站点</b><span>RPA-CRISPR 掌上检测方案展示</span></div>
+          <div><b>2025 · 辉晔生物（子项目）</b><span>RPA-CRISPR 掌上检测方案展示 · 独立子站</span></div>
         </div>
       </div>
       <div class="panel reveal">
@@ -373,6 +401,7 @@
     <div>© 2026 Songyuanhong-nnn · GitHub Pages · <span data-i18n="f.note">静态页面，无追踪脚本</span></div>
     <div class="foot-links">
       <a href="https://github.com/Songyuanhong-nnn" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://songyuanhong-nnn.github.io/MatrixReducer/" target="_blank" rel="noopener">MatrixReducer</a>
       <a href="huiye/" data-i18n="f.huiye">辉晔生物</a>
       <a href="index2.html" data-i18n="f.mc">Minecraft</a>
       <a href="#top">↑</a>
@@ -383,6 +412,7 @@
 <script>
 const D={
  "nav.download":["下载","Download"],"nav.projects":["更多项目","More projects"],"nav.sites":["子站","Sub-sites"],"nav.about":["关于","About"],"nav.promo":["宣传片","Promo"],
+ "hero.now":["最新：矩阵化简器 MatrixReducer v1.7.0","Latest: MatrixReducer v1.7.0 — offline matrix tool"],
  "hero.title":["把每一天，<br><em>过成自己的作品。</em>","Make every day<br><em>a piece of your own work.</em>"],
  "hero.sub":["<b>朝夕 Zhaoxi</b> 是一款离线优先的日程与专注 App：一句话自动拆成作业 / 考试 / 会议 / 任务，日历与课表自己排期，像素小镇陪你专注，4×4 习惯日历把坚持钉在桌面。Android 原生 + 跨端网页（iPhone / Android / Windows / macOS / Linux），中文 / English 全界面。",
              "<b>Zhaoxi</b> is an offline-first planner and focus app: one sentence becomes homework, exams, meetings and tasks; a calendar and timetable that schedule themselves; a pixel town that keeps you focused; a 4×4 habit widget on your home screen. Native Android plus a cross-platform web app (iPhone / Android / Windows / macOS / Linux), in Chinese and English."],
@@ -427,8 +457,13 @@ const D={
  "p.zhaoxi":["离线优先的 Android + 跨端网页（iPhone / Android / Windows / macOS / Linux）学习与自律工具（内置离线 OCR + 整页版面分析：拍课表 / 准考证自动转正、分区、多份分别识别，不联网、不用配 AI）：一句话拆成作业 / 考试 / 会议 / 任务，日历与课表智能排期，像素小镇专注与居民互动（吃饭 / 打工 / 钓鱼 / 套圈），内置每日英语新闻与自动打卡，同一个 WiFi 与电脑/手机联机一起专注，4×4 习惯日历组件，网页云端版支持邮箱注册登录、工分榜与使用时长榜，中文 / English 全界面。",
               "Offline-first study and focus toolkit for Android and the web (iPhone / Android / Windows / macOS / Linux): one sentence splits into homework, exams, meetings and tasks; smart calendar and timetable; a pixel town with residents to eat, work, fish and play with; built-in daily English news with auto check-in; LAN study rooms; a 4×4 habit widget; the cloud web version adds email sign-in plus coins and usage leaderboards; full Chinese / English UI."],
  "p.zhaoxi.go":["产品官网 / 下载 ↗","Product site / download ↗"],
+ "p.matrix":["单文件离线矩阵工具：行最简形（RREF）、逐步演示、手写识别（分数 / 复数）、练习模式与在线训练。Android APK + 网页版双端可用。",
+             "Single-file offline matrix tool: RREF, step-by-step playback, handwriting recognition (fractions / complex numbers), practice mode and on-device training. Android APK + web."],
+ "p.matrix.go":["项目主页 / 8 语言教程 ↗","Project site / 8-language tutorial ↗"],
  "p.more":["更多仓库","More repositories"],"p.more.d":["成绩整理、便携传输、服务器页面等实验性项目，持续更新。","Score tools, portable transfer and other experiments."],
- "site.huiye":["辉晔生物","HUIYE BIOTECH"],"site.huiye.d":["RPA-CRISPR 掌上呼吸道健康方案 /huiye/","RPA-CRISPR handheld respiratory care /huiye/"],
+ "site.huiye":["辉晔生物","HUIYE BIOTECH"],"site.huiye.d":["RPA-CRISPR 掌上呼吸道健康方案（子项目）/huiye/","RPA-CRISPR handheld respiratory care (sub-project) /huiye/"],
+ "site.matrix.d":["离线矩阵化简 · 手写识别 · 分数与复数 /MatrixReducer/","Offline matrix reduction · handwriting · fractions & complex numbers /MatrixReducer/"],
+ "badge.sub":["子项目","Sub-project"],
  "site.zhaoxi":["朝夕官网","Zhaoxi site"],"site.zhaoxi.d":["怎么下载 · 功能 · 界面 · 验证 /zhaoxi/","Download · features · screens · checks /zhaoxi/"],
  "site.mc":["Minecraft 作品集","Minecraft portfolio"],"site.mc.d":["独立开发、地图与插件 /index2.html","Independent dev, maps and plugins /index2.html"],
  "site.bl.d":["APK 发布页 / Releases","APK releases"],
@@ -450,6 +485,18 @@ function apply(l){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>apply(b.dataset.lang));
 try{const s=localStorage.getItem('root-lang');if(s&&s!=='zh')apply(s)}catch(e){}
+
+/* 滚到视口再出现；不支持 IntersectionObserver 就直接显示 */
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  items.forEach(function(el){ io.observe(el); });
+  setTimeout(function(){ document.querySelectorAll('header .reveal').forEach(function(el){ el.classList.add('in'); }); }, 30);
+})();
 </script>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </body>
 </html>
