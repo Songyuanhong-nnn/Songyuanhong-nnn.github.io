@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="banner.webp" alt="宋沅鸿 · Banana — GitHub 个人主页" width="100%">
+</div>
+
 # 朝夕 Zhaoxi
 
 **语言 / Languages：** 简体中文 · [English](#english) · [日本語](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-ja) · [한국어](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-ko) · [Español](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-es) · [Français](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-fr) · [Deutsch](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-de) · [Русский](https://songyuanhong-nnn.github.io/zhaoxi/tutorials.html#lang-ru)
